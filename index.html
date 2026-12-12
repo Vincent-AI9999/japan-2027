@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lịch Trình Nhật Bản 2027 | 4 Người (31/01 – 08/02/2027)</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --primary: #1b365d;
+      --accent: #c0392b;
+      --muted: #5f6c7b;
+      --border: #e2e8f0;
+      --tag-hokkaido: #0284c7;
+      --tag-fuji: #059669;
+      --tag-tokyo: #d97706;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: #1e293b;
+      line-height: 1.55;
+    }
+    header {
+      background: linear-gradient(135deg, #1b365d 0%, #2c5282 100%);
+      color: white;
+      padding: 20px 24px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    .header-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    header h1 { font-size: 1.45rem; font-weight: 700; }
+    header p { font-size: 0.92rem; opacity: 0.9; margin-top: 4px; }
+    .badges { display: flex; gap: 8px; flex-wrap: wrap; }
+    .badge {
+      background: rgba(255,255,255,0.16);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 500;
+    }
+    .nav-tabs {
+      max-width: 1360px;
+      margin: 16px auto 0;
+      padding: 0 20px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      background: white;
+      border: 1px solid var(--border);
+      padding: 10px 18px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: var(--muted);
+      transition: all 0.2s;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+    .container {
+      max-width: 1360px;
+      margin: 16px auto 40px;
+      padding: 0 20px;
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* Split layout for Schedule + Map */
+    .split-layout {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 980px) {
+      .split-layout { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--card);
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      padding: 18px 20px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+    }
+    .map-card {
+      position: sticky;
+      top: 16px;
+      padding: 14px;
+    }
+    #map {
+      height: 560px;
+      width: 100%;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      z-index: 1;
+    }
+    .map-filters {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: #334155;
+    }
+    .filter-btn.active {
+      background: var(--accent);
+      color: white;
+      border-color: var(--accent);
+    }
+    .day-list { display: flex; flex-direction: column; gap: 14px; }
+    .day-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .day-card:hover {
+      border-color: #94a3b8;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+    .day-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .day-title { font-size: 1.05rem; font-weight: 700; color: var(--primary); }
+    .region-tag {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      color: white;
+    }
+    .tag-hokkaido { background: var(--tag-hokkaido); }
+    .tag-fuji { background: var(--tag-fuji); }
+    .tag-tokyo { background: var(--tag-tokyo); }
+    .day-items { padding-left: 18px; font-size: 0.92rem; color: #334155; }
+    .day-items li { margin-bottom: 6px; }
+    .poi-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+    .poi-chip {
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.79rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .poi-chip:hover { background: #dbeafe; }
+
+    /* Tables & Info Sections */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 18px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 0.92rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+    }
+    th { background: #f1f5f9; color: var(--primary); font-weight: 700; }
+    .alert {
+      background: #fff7ed;
+      border-left: 4px solid #ea580c;
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin-top: 14px;
+      font-size: 0.92rem;
+    }
+    .alert-info {
+      background: #f0fdf4;
+      border-left: 4px solid #16a34a;
+    }
+    h2 { font-size: 1.2rem; color: var(--primary); margin-bottom: 10px; }
+    h3 { font-size: 1.02rem; color: var(--accent); margin: 14px 0 6px; }
+    ul.clean { padding-left: 20px; font-size: 0.93rem; }
+    ul.clean li { margin-bottom: 7px; }
+    .gmaps-link {
+      display: inline-block;
+      margin-top: 6px;
+      color: #2563eb;
+      font-weight: 600;
+      text-decoration: none;
+      font-size: 0.84rem;
+    }
+    .gmaps-link:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div>
+        <h1>Lịch Trình Du Lịch Nhật Bản 2027 (Nhóm 4 Người)</h1>
+        <p>31/01/2027 (CN) – 08/02/2027 (Thứ 2) &bull; Tokyo – Hokkaido – Núi Phú Sĩ</p>
+      </div>
+      <div class="badges">
+        <span class="badge">❄️ Lễ hội Tuyết Sapporo (04/02)</span>
+        <span class="badge">🧧 Mùng 1 Tết (06/02)</span>
+        <span class="badge">🗻 Phú Sĩ (05/02)</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="nav-tabs">
+    <button class="tab-btn active" onclick="switchTab('tab-itinerary', this)">🗺️ Lịch Trình & Bản Đồ</button>
+    <button class="tab-btn" onclick="switchTab('tab-flights', this)">✈️ Lịch Bay & Khách Sạn</button>
+    <button class="tab-btn" onclick="switchTab('tab-fuji', this)">🗻 Thời Tiết Phú Sĩ</button>
+    <button class="tab-btn" onclick="switchTab('tab-entry', this)">🛂 Thủ Tục Nhập Cảnh</button>
+  </div>
+
+  <div class="container">
+    <!-- TAB 1: ITINERARY + MAP -->
+    <div id="tab-itinerary" class="tab-panel active">
+      <div class="split-layout">
+        <div class="day-list" id="dayList"></div>
+        <div class="card map-card">
+          <div class="map-filters">
+            <button class="filter-btn active" onclick="filterRegion('all', this)">Tất cả điểm</button>
+            <button class="filter-btn" onclick="filterRegion('hokkaido', this)">Hokkaido (01–04/02)</button>
+            <button class="filter-btn" onclick="filterRegion('fuji', this)">Núi Phú Sĩ (05/02)</button>
+            <button class="filter-btn" onclick="filterRegion('tokyo', this)">Tokyo (31/01 & 04–08/02)</button>
+          </div>
+          <div id="map"></div>
+          <p style="font-size:0.82rem; color:var(--muted); margin-top:8px;">
+            💡 Mẹo: Bấm vào các thẻ điểm màu xanh bên lịch trình để bản đồ tự động phóng to tới vị trí và mở liên kết Google Maps.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: FLIGHTS & HOTELS -->
+    <div id="tab-flights" class="tab-panel">
+      <div class="card">
+        <h2>Lịch bay dự kiến (ANA / AirJapan)</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Chặng</th>
+              <th>Ngày</th>
+              <th>Hành trình</th>
+              <th>Giờ bay</th>
+              <th>Ghi chú</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Chặng 1</strong></td>
+              <td>31/01/2027 (CN)</td>
+              <td>TP.HCM (SGN) → Tokyo (Narita - NRT)</td>
+              <td><strong>07:30 – 15:10</strong></td>
+              <td>5h40p &bull; Nhập cảnh tại Narita</td>
+            </tr>
+            <tr>
+              <td><strong>Chặng 2</strong></td>
+              <td>01/02/2027 (Thứ 2)</td>
+              <td>Tokyo (Haneda - HND) → Sapporo (CTS)</td>
+              <td><strong>10:00 – 11:35</strong></td>
+              <td>1h35p &bull; Nội địa từ Haneda</td>
+            </tr>
+            <tr>
+              <td><strong>Chặng 3</strong></td>
+              <td>04/02/2027 (Thứ 5)</td>
+              <td>Sapporo (CTS) → Tokyo (Haneda - HND)</td>
+              <td><strong>15:30 – 17:10</strong></td>
+              <td>1h40p &bull; Đúng ngày khai mạc Lễ hội Tuyết</td>
+            </tr>
+            <tr>
+              <td><strong>Chặng 4</strong></td>
+              <td>08/02/2027 (Thứ 2)</td>
+              <td>Tokyo (Narita - NRT) → TP.HCM (SGN)</td>
+              <td><strong>19:20 – 00:15 (+1)</strong></td>
+              <td>6h55p &bull; Chơi đến 14:30 rồi ra sân bay</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="alert">
+          <strong>⚠️ Lưu ý đổi sân bay (31/01 → 01/02):</strong> Bạn hạ cánh tại <strong>Narita (NRT)</strong> nhưng sáng hôm sau bay từ <strong>Haneda (HND)</strong>. Chiều 31/01 nên đi thẳng Airport Limousine Bus hoặc tàu về ngủ ở khu <strong>Shinagawa / Hamamatsucho / gần Haneda</strong> (~75–90 phút) để sáng 01/02 ra Haneda chỉ mất 15–20 phút.
+        </div>
+
+        <div class="alert alert-info">
+          <strong>🏨 Gợi ý khu vực đặt khách sạn cho 4 người:</strong>
+          <ul class="clean" style="margin-top:6px;">
+            <li><strong>Đêm 31/01 (1 đêm):</strong> Quanh ga Shinagawa, Hamamatsucho hoặc khu Haneda.</li>
+            <li><strong>Đêm 01/02 – 03/02 (3 đêm tại Hokkaido):</strong> Quanh Ga Sapporo, Công viên Odori hoặc Susukino (đi bộ ra lễ hội tuyết và bắt tàu đi Otaru/sân bay rất tiện).</li>
+            <li><strong>Đêm 04/02 – 07/02 (4 đêm tại Tokyo):</strong> Khu <strong>Ueno</strong> (đi Keisei Skyliner thẳng ra Narita chỉ 41 phút), <strong>Ga Tokyo</strong> hoặc <strong>Ginza</strong> — thuận tiện cả chiều về từ Haneda lẫn chiều đi Narita ngày về.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: MT FUJI WEATHER -->
+    <div id="tab-fuji" class="tab-panel">
+      <div class="grid-2">
+        <div class="card">
+          <h2>Phân tích chọn ngày đi Núi Phú Sĩ</h2>
+          <p style="font-size:0.93rem; margin-bottom:10px;">
+            Trong 3 ngày trọn vẹn ở Tokyo (<strong>05/02, 06/02, 07/02/2027</strong>), ngày tối ưu nhất là <strong>Thứ Sáu 05/02/2027</strong>:
+          </p>
+          <ul class="clean">
+            <li><strong>Tránh kẹt xe & quá tải:</strong> Thứ Bảy 06/02 trùng đúng <strong>Mùng 1 Tết Nguyên Đán</strong> và cuối tuần, cao tốc Chuo và các điểm check-in ở Kawaguchiko sẽ rất đông.</li>
+            <li><strong>Giữ phương án dự phòng:</strong> Nếu sát ngày check thời tiết thấy 05/02 mây dày hoặc tuyết, bạn vẫn còn 06/02 hoặc 07/02 để đổi lịch (nên chọn gói thuê xe 7 chỗ cho phép dời ngày trước 24–48h).</li>
+            <li><strong>Lưu ý dự báo thực tế:</strong> Hiện tại (12/2026) còn gần 2 tháng nên chưa có dự báo mưa từng ngày; dự báo chính xác chỉ có trước 7–10 ngày.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h2>Khí hậu đầu tháng 2 & Mẹo săn đỉnh Phú Sĩ</h2>
+          <ul class="clean">
+            <li><strong>Lượng mưa thấp nhất năm:</strong> Tháng 2 là mùa khô tại Kawaguchiko (trung bình cả tháng chỉ ~55 mm; nếu có ẩm thường là tuyết nhẹ, ít mưa rào).</li>
+            <li><strong>Tỷ lệ thấy núi cao (~70–80% buổi sáng):</strong> Không khí mùa đông khô giúp tầm nhìn cực rõ, đỉnh núi phủ tuyết trắng xóa.</li>
+            <li><strong>Nhiệt độ rất lạnh:</strong> Sáng sớm <strong>-5°C đến -6°C</strong>, trưa <strong>6°C – 7°C</strong>. Đường lên Trạm 5 thường đóng do tuyết.</li>
+            <li><strong>Quy tắc buổi sáng:</strong> Xuất phát từ Tokyo lúc <strong>07:00 – 07:30</strong> để tới nơi trước 10:00 sáng (trưa chiều mây dễ tụ).</li>
+            <li><strong>Công cụ check trước 3–5 ngày:</strong> App <em>Tenki.jp</em>, <em>Windy</em> (chọn Fujikawaguchiko) và camera trực tiếp <em>Fuji Live Camera / IsFujiVisible</em>.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 4: ENTRY PROCEDURES -->
+    <div id="tab-entry" class="tab-panel">
+      <div class="grid-2">
+        <div class="card">
+          <h2>1. Visa & Khai báo Visit Japan Web</h2>
+          <ul class="clean">
+            <li><strong>Visa Nhật Bản (Bắt buộc):</strong> Công dân Việt Nam cần xin visa trước 1–1.5 tháng qua đại lý ủy thác hoặc VFS Global.</li>
+            <li><strong>Visit Japan Web:</strong> Truy cập trang chính thức miễn phí <a href="https://vjw.digital.go.jp/" target="_blank">vjw.digital.go.jp</a> (tránh các trang giả mạo thu phí).</li>
+            <li><strong>Khai cho cả nhóm 4 người:</strong> Tạo 1 tài khoản đại diện rồi thêm thông tin cả 4 thành viên (hệ thống xuất <strong>1 mã QR gộp duy nhất</strong> cho từng người, dùng chung cho cả Nhập cảnh và Hải quan).</li>
+            <li><strong>Thông tin cần nhập:</strong> Hộ chiếu, chuyến bay đến Narita ngày 31/01, địa chỉ khách sạn đêm 31/01, trả lời câu hỏi Nhập cảnh & Hải quan.</li>
+            <li><strong>Mẹo quan trọng:</strong> Chụp ảnh màn hình mã QR của cả 4 người lưu sẵn để dùng offline tại sân bay.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h2>2. Quy trình tại Sân bay Narita (15:10 ngày 31/01)</h2>
+          <ul class="clean">
+            <li><strong>Bước 1 – Máy Joint Kiosk:</strong> Narita có máy tích hợp (hoạt động khung giờ ~07:00 – 21:30). Quét mã QR Visit Japan Web + hộ chiếu gắn chip + chụp ảnh/vân tay (bỏ mũ, khẩu trang, kính râm).</li>
+            <li><strong>Bước 2 – Quầy nhập cảnh:</strong> Qua kiểm tra nhanh và nhận tem lưu trú dán vào hộ chiếu.</li>
+            <li><strong>Bước 3 – Lấy hành lý:</strong> Ra băng chuyền nhận vali ký gửi.</li>
+            <li><strong>Bước 4 – Cổng Hải quan điện tử:</strong> Đi qua cổng điện tử ra ngoài (không cần nộp tờ khai giấy).</li>
+            <li><strong>Lưu ý kiểm dịch & hoàn thuế:</strong> Không mang thịt/xúc xích/ruốc, trái cây tươi, hạt giống. Luôn mang hộ chiếu gốc có tem nhập cảnh khi đi mua sắm để làm hoàn thuế (Tax-Free).</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const pois = [
+      // Airports & Tokyo hubs
+      { id: "nrt", name: "Sân bay Narita (NRT)", region: "tokyo", lat: 35.7720, lng: 140.3929, desc: "Đáp 15:10 (31/01) & Bay về 19:20 (08/02)" },
+      { id: "hnd", name: "Sân bay Haneda (HND)", region: "tokyo", lat: 35.5494, lng: 139.7798, desc: "Bay đi Hokkaido 10:00 (01/02) & Về Tokyo 17:10 (04/02)" },
+      { id: "shinagawa", name: "Ga Shinagawa (Ngủ đêm 31/01)", region: "tokyo", lat: 35.6285, lng: 139.7388, desc: "Khu vực lưu trú tiện nhất để sáng 01/02 ra Haneda" },
+
+      // Hokkaido
+      { id: "cts", name: "Sân bay New Chitose (CTS)", region: "hokkaido", lat: 42.7752, lng: 141.6923, desc: "Đến 11:35 (01/02) & Bay về 15:30 (04/02)" },
+      { id: "sapporo_st", name: "Ga Sapporo", region: "hokkaido", lat: 43.0687, lng: 141.3508, desc: "Trung tâm di chuyển đi Otaru & sân bay CTS" },
+      { id: "odori", name: "Công viên Odori & Tháp TV", region: "hokkaido", lat: 43.0609, lng: 141.3564, desc: "Điểm chính Lễ hội Tuyết Sapporo (khai mạc 04/02)" },
+      { id: "susukino", name: "Khu Susukino & Tanukikoji", region: "hokkaido", lat: 43.0555, lng: 141.3533, desc: "Ăn cua, Miso Ramen, phố mua sắm & tượng băng" },
+      { id: "otaru_canal", name: "Kênh đào Otaru & Sankaku Market", region: "hokkaido", lat: 43.1995, lng: 141.0017, desc: "Tham quan ngày 02/02 – Hải sản tươi & phố cổ tuyết" },
+      { id: "sakaimachi", name: "Phố cổ Sakaimachi & Bảo tàng Hộp nhạc", region: "hokkaido", lat: 43.1912, lng: 141.0068, desc: "Thủy tinh Kitaichi Glass, bánh LeTAO" },
+      { id: "shiroi", name: "Công viên Shiroi Koibito", region: "hokkaido", lat: 43.0886, lng: 141.2712, desc: "Nhà máy Chocolate lên đèn buổi chiều tối 02/02" },
+      { id: "noboribetsu", name: "Noboribetsu Jigokudani (PA A)", region: "hokkaido", lat: 42.4979, lng: 141.1489, desc: "Thung lũng Địa ngục & tắm Onsen (03/02)" },
+      { id: "toya", name: "Hồ Toya (PA A)", region: "hokkaido", lat: 42.5637, lng: 140.8226, desc: "Hồ không đóng băng mùa đông (03/02)" },
+      { id: "asahiyama", name: "Vườn thú Asahiyama (PA B)", region: "hokkaido", lat: 43.7681, lng: 142.4796, desc: "Diễu hành chim cánh cụt trong tuyết (03/02)" },
+
+      // Mt Fuji
+      { id: "chureito", name: "Chureito Pagoda (Arakurayama)", region: "fuji", lat: 35.5012, lng: 138.8014, desc: "Góc chụp biểu tượng chùa 5 tầng & Phú Sĩ (05/02)" },
+      { id: "oshino", name: "Làng cổ Oshino Hakkai", region: "fuji", lat: 35.4599, lng: 138.8327, desc: "Hồ nước suối băng tan trong vắt (05/02)" },
+      { id: "oishi", name: "Công viên Oishi (Hồ Kawaguchiko)", region: "fuji", lat: 35.5227, lng: 138.7460, desc: "Ngắm toàn cảnh Phú Sĩ soi bóng hồ (05/02)" },
+      { id: "honcho", name: "Phố Honcho & Lawson Kawaguchiko", region: "fuji", lat: 35.4952, lng: 138.8041, desc: "Góc chụp đường phố hướng thẳng về núi Phú Sĩ" },
+
+      // Tokyo Sightseeing
+      { id: "ueno", name: "Ueno / Ga Tokyo / Ginza (Khách sạn)", region: "tokyo", lat: 35.7116, lng: 139.7745, desc: "Khu vực lưu trú 04–08/02, tiện đi NRT & HND" },
+      { id: "sensoji", name: "Chùa Senso-ji (Asakusa)", region: "tokyo", lat: 35.7148, lng: 139.7967, desc: "Đi lễ Mùng 1 Tết (06/02)" },
+      { id: "skytree", name: "Tokyo Skytree", region: "tokyo", lat: 35.7101, lng: 139.8107, desc: "Chụp ảnh tháp từ bờ sông Sumida (06/02)" },
+      { id: "akihabara", name: "Akihabara", region: "tokyo", lat: 35.6984, lng: 139.7731, desc: "Đồ điện tử, anime/figure (06/02)" },
+      { id: "shibuya", name: "Shibuya Crossing & Shibuya Sky", region: "tokyo", lat: 35.6595, lng: 139.7004, desc: "Ngắm Tokyo về đêm từ trên cao (06/02)" },
+      { id: "meiji", name: "Đền Meiji Jingu & Harajuku", region: "tokyo", lat: 35.6764, lng: 139.6993, desc: "Rừng cây yên bình & phố thời trang (07/02)" },
+      { id: "odaiba", name: "Odaiba & teamLab", region: "tokyo", lat: 35.6254, lng: 139.7755, desc: "Tượng Gundam, cầu Rainbow Bridge (07/02)" },
+      { id: "shinjuku", name: "Shinjuku", region: "tokyo", lat: 35.6938, lng: 139.7034, desc: "Ăn tối & mua sắm Don Quijote (07/02)" },
+      { id: "palace", name: "Hoàng cung Tokyo (East Gardens)", region: "tokyo", lat: 35.6870, lng: 139.7568, desc: "Dạo nhẹ & mua sắm trước khi ra NRT (08/02)" }
+    ];
+
+    const daysData = [
+      {
+        title: "Ngày 1 – 31/01 (CN): TP.HCM → Tokyo (Narita)",
+        region: "Tokyo", tagClass: "tag-tokyo",
+        items: [
+          "07:30 – 15:10: Bay SGN → Narita (NRT). Nhập cảnh qua Joint Kiosk & lấy hành lý.",
+          "16:30 – 18:00: Về khách sạn khu Shinagawa / Hamamatsucho / gần Haneda.",
+          "Tối: Ăn tối nhẹ (ramen/izakaya) và nghỉ ngơi sớm."
+        ],
+        poiIds: ["nrt", "shinagawa"]
+      },
+      {
+        title: "Ngày 2 – 01/02 (Thứ 2): Tokyo (Haneda) → Sapporo",
+        region: "Hokkaido", tagClass: "tag-hokkaido",
+        items: [
+          "10:00 – 11:35: Bay Haneda (HND) → New Chitose (CTS).",
+          "12:15 – 13:15: Tàu JR Rapid Airport về Ga Sapporo, gửi hành lý.",
+          "Chiều: Tháp đồng hồ, Akarenga, Công viên Odori & Tháp TV Sapporo.",
+          "Tối: Susukino & phố Tanukikoji (Cua Hokkaido, Miso Ramen, Jingisukan)."
+        ],
+        poiIds: ["hnd", "cts", "sapporo_st", "odori", "susukino"]
+      },
+      {
+        title: "Ngày 3 – 02/02 (Thứ 3): Sapporo ↔ Otaru",
+        region: "Hokkaido", tagClass: "tag-hokkaido",
+        items: [
+          "08:30: Đi tàu JR từ Ga Sapporo ra Otaru (~40 phút).",
+          "Sáng – Trưa: Kênh đào Otaru, Chợ hải sản Sankaku, Phố cổ Sakaimachi, Bảo tàng Hộp nhạc, bánh LeTAO.",
+          "16:00: Ghé Công viên Chocolate Shiroi Koibito lên đèn buổi tối.",
+          "Tối: Về Sapporo ăn Súp cà ri."
+        ],
+        poiIds: ["otaru_canal", "sakaimachi", "shiroi"]
+      },
+      {
+        title: "Ngày 4 – 03/02 (Thứ 4): Ngoại ô Hokkaido",
+        region: "Hokkaido", tagClass: "tag-hokkaido",
+        items: [
+          "Phương án A (Thuê xe riêng/tour): Noboribetsu Jigokudani & Hồ Toya, tắm Onsen.",
+          "Phương án B: Vườn thú Asahiyama (chim cánh cụt đi bộ trong tuyết) + Biei, hoặc trượt tuyết."
+        ],
+        poiIds: ["noboribetsu", "toya", "asahiyama"]
+      },
+      {
+        title: "Ngày 5 – 04/02 (Thứ 5): Khai mạc Lễ hội Tuyết → Tokyo",
+        region: "Hokkaido → Tokyo", tagClass: "tag-hokkaido",
+        items: [
+          "08:30 – 11:30: Tham dự buổi sáng khai mạc Lễ hội Tuyết Sapporo lần thứ 77 tại Công viên Odori.",
+          "12:00: Ra sân bay CTS (JR Rapid Airport), mua quà Royce/Shiroi Koibito.",
+          "15:30 – 17:10: Bay CTS → Haneda (HND). Về nhận phòng khu Ueno / Ga Tokyo / Ginza."
+        ],
+        poiIds: ["odori", "cts", "hnd", "ueno"]
+      },
+      {
+        title: "Ngày 6 – 05/02 (Thứ 6): Thuê xe 1 ngày đi Núi Phú Sĩ",
+        region: "Núi Phú Sĩ", tagClass: "tag-fuji",
+        items: [
+          "07:00 – 07:30: Xe riêng 7 chỗ đón tại khách sạn Tokyo.",
+          "09:30 – 16:00: Chureito Pagoda, Làng cổ Oshino Hakkai, Oishi Park (Hồ Kawaguchiko), Phố Honcho / Lawson.",
+          "19:00: Về lại Tokyo ăn tối Yakiniku / Shabu-shabu."
+        ],
+        poiIds: ["chureito", "oshino", "oishi", "honcho"]
+      },
+      {
+        title: "Ngày 7 – 06/02 (Thứ 7 – Mùng 1 Tết): Tokyo truyền thống",
+        region: "Tokyo", tagClass: "tag-tokyo",
+        items: [
+          "Sáng: Chùa Senso-ji (Asakusa) đi lễ đầu năm, ngắm Tokyo Skytree.",
+          "Chiều: Akihabara hoặc Công viên Ueno & Chợ Ameyoko.",
+          "Tối: Shibuya Crossing, tượng Hachiko, đài quan sát Shibuya Sky."
+        ],
+        poiIds: ["sensoji", "skytree", "akihabara", "shibuya"]
+      },
+      {
+        title: "Ngày 8 – 07/02 (CN): Tokyo hiện đại & Mua sắm",
+        region: "Tokyo", tagClass: "tag-tokyo",
+        items: [
+          "Sáng: Đền Meiji Jingu → dạo Harajuku & Omotesando.",
+          "Chiều: Odaiba (Gundam, Rainbow Bridge) hoặc teamLab Planets / Borderless.",
+          "Tối: Mua sắm Don Quijote & ăn tối tại Shinjuku."
+        ],
+        poiIds: ["meiji", "odaiba", "shinjuku"]
+      },
+      {
+        title: "Ngày 9 – 08/02 (Thứ 2): Mua sắm → Bay về TP.HCM",
+        region: "Tokyo", tagClass: "tag-tokyo",
+        items: [
+          "09:00 – 14:30: Dạo Hoàng cung Tokyo (East Gardens) & mua sắm phút chót tại Ginza / Ueno / Ga Tokyo.",
+          "15:00: Lên tàu Keisei Skyliner / Narita Express ra sân bay Narita.",
+          "19:20 – 00:15 (+1): Bay NRT → SGN."
+        ],
+        poiIds: ["palace", "ueno", "nrt"]
+      }
+    ];
+
+    // Render day cards
+    const dayListEl = document.getElementById("dayList");
+    daysData.forEach(d => {
+      const card = document.createElement("div");
+      card.className = "day-card";
+      const chips = d.poiIds.map(pid => {
+        const p = pois.find(x => x.id === pid);
+        return p ? `<span class="poi-chip" onclick="focusPoi('${p.id}')">📍 ${p.name}</span>` : "";
+      }).join("");
+      card.innerHTML = `
+        <div class="day-header">
+          <div class="day-title">${d.title}</div>
+          <span class="region-tag ${d.tagClass}">${d.region}</span>
+        </div>
+        <ul class="day-items">${d.items.map(i => `<li>${i}</li>`).join("")}</ul>
+        <div class="poi-chips">${chips}</div>
+      `;
+      dayListEl.appendChild(card);
+    });
+
+    // Init Leaflet map
+    const map = L.map("map").setView([38.5, 139.5], 5);
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      attribution: "&copy; OpenStreetMap contributors"
+    }).addTo(map);
+
+    const colors = { hokkaido: "#0284c7", fuji: "#059669", tokyo: "#d97706" };
+    const markers = {};
+    const layerGroup = L.layerGroup().addTo(map);
+
+    function renderMarkers(region) {
+      layerGroup.clearLayers();
+      const bounds = [];
+      pois.forEach(p => {
+        if (region !== "all" && p.region !== region) return;
+        const marker = L.circleMarker([p.lat, p.lng], {
+          radius: 8,
+          fillColor: colors[p.region],
+          color: "#ffffff",
+          weight: 2,
+          opacity: 1,
+          fillOpacity: 0.92
+        });
+        const gmapUrl = `https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lng}`;
+        marker.bindPopup(`
+          <div style="min-width:190px;">
+            <strong style="color:#1b365d; font-size:0.95rem;">${p.name}</strong><br/>
+            <span style="font-size:0.84rem; color:#475569;">${p.desc}</span><br/>
+            <a class="gmaps-link" href="${gmapUrl}" target="_blank">Mở trên Google Maps &rarr;</a>
+          </div>
+        `);
+        marker.addTo(layerGroup);
+        markers[p.id] = marker;
+        bounds.push([p.lat, p.lng]);
+      });
+      if (bounds.length > 0) {
+        map.fitBounds(bounds, { padding: [35, 35] });
+      }
+    }
+
+    renderMarkers("all");
+
+    function filterRegion(region, btn) {
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderMarkers(region);
+    }
+
+    function focusPoi(id) {
+      const p = pois.find(x => x.id === id);
+      if (!p) return;
+      if (!markers[id] || !layerGroup.hasLayer(markers[id])) {
+        document.querySelectorAll(".filter-btn")[0].click();
+      }
+      map.setView([p.lat, p.lng], 13, { animate: true });
+      markers[id].openPopup();
+    }
+
+    function switchTab(tabId, btn) {
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById(tabId).classList.add("active");
+      btn.classList.add("active");
+      if (tabId === "tab-itinerary") {
+        setTimeout(() => map.invalidateSize(), 100);
+      }
+    }
+  </script>
+</body>
+</html>
