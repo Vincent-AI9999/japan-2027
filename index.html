@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lịch Trình Nhật Bản 2027 | 4 Người (31/01 – 08/02/2027)</title>
+  <title>Lịch Trình Nhật Bản 2027 | 8 Người (31/01 – 08/02/2027)</title>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <style>
@@ -235,7 +235,7 @@
   <header>
     <div class="header-inner">
       <div>
-        <h1>Lịch Trình Du Lịch Nhật Bản 2027 (Nhóm 4 Người)</h1>
+        <h1>Lịch Trình Du Lịch Nhật Bản 2027 (Nhóm 8 Người – 2 Gia Đình)</h1>
         <p>31/01/2027 (CN) – 08/02/2027 (Thứ 2) &bull; Tokyo – Hokkaido – Núi Phú Sĩ</p>
       </div>
       <div class="badges">
@@ -327,8 +327,8 @@
           <strong>🏨 Gợi ý khu vực đặt khách sạn cho 4 người:</strong>
           <ul class="clean" style="margin-top:6px;">
             <li><strong>Đêm 31/01 (1 đêm):</strong> Quanh ga Shinagawa, Hamamatsucho hoặc khu Haneda.</li>
-            <li><strong>Đêm 01/02 – 03/02 (3 đêm tại Hokkaido):</strong> Quanh Ga Sapporo, Công viên Odori hoặc Susukino (đi bộ ra lễ hội tuyết và bắt tàu đi Otaru/sân bay rất tiện).</li>
-            <li><strong>Đêm 04/02 – 07/02 (4 đêm tại Tokyo):</strong> Khu <strong>Ueno</strong> (đi Keisei Skyliner thẳng ra Narita chỉ 41 phút), <strong>Ga Tokyo</strong> hoặc <strong>Ginza</strong> — thuận tiện cả chiều về từ Haneda lẫn chiều đi Narita ngày về.</li>
+            <li><strong>Đêm 01/02 – 03/02 (3 đêm tại Hokkaido – ĐÃ ĐẶT):</strong> <strong>Hotel TERRACE 88</strong> (Chuo-ku Minami 8-jo Nishi 8-chome 522-6, Sapporo; 2 PN, 5 giường, 2 phòng tắm riêng; Check-out trước 10:00 sáng 04/02).</li>
+            <li><strong>Đêm 04/02 – 07/02 (4 đêm tại Tokyo):</strong> Ưu tiên khu <strong>Ginza / Tsukiji / Kayabacho</strong> — thuận tiện cả chiều về từ Haneda lẫn chiều đi Narita ngày về.</li>
           </ul>
         </div>
       </div>
@@ -397,6 +397,7 @@
 
       // Hokkaido
       { id: "cts", name: "Sân bay New Chitose (CTS)", region: "hokkaido", lat: 42.7752, lng: 141.6923, desc: "Đến 11:35 (01/02) & Bay về 15:30 (04/02)" },
+      { id: "terrace88", name: "🏨 Hotel TERRACE 88 (ĐÃ ĐẶT 01–04/02)", region: "hokkaido", lat: 43.0491, lng: 141.3461, desc: "Chuo-ku Minami 8-jo Nishi 8-chome 522-6, Sapporo (Check-out trước 10:00 04/02)" },
       { id: "sapporo_st", name: "Ga Sapporo", region: "hokkaido", lat: 43.0687, lng: 141.3508, desc: "Trung tâm di chuyển đi Otaru & sân bay CTS" },
       { id: "odori", name: "Công viên Odori & Tháp TV", region: "hokkaido", lat: 43.0609, lng: 141.3564, desc: "Điểm chính Lễ hội Tuyết Sapporo (khai mạc 04/02)" },
       { id: "susukino", name: "Khu Susukino & Tanukikoji", region: "hokkaido", lat: 43.0555, lng: 141.3533, desc: "Ăn cua, Miso Ramen, phố mua sắm & tượng băng" },
@@ -441,11 +442,11 @@
         region: "Hokkaido", tagClass: "tag-hokkaido",
         items: [
           "10:00 – 11:35: Bay Haneda (HND) → New Chitose (CTS).",
-          "12:15 – 13:15: Tàu JR Rapid Airport về Ga Sapporo, gửi hành lý.",
+          "12:15 – 13:15: Tàu JR Rapid Airport về Ga Sapporo, về nhận phòng tại Hotel TERRACE 88 (Minami 8-jo Nishi 8-chome).",
           "Chiều: Tháp đồng hồ, Akarenga, Công viên Odori & Tháp TV Sapporo.",
           "Tối: Susukino & phố Tanukikoji (Cua Hokkaido, Miso Ramen, Jingisukan)."
         ],
-        poiIds: ["hnd", "cts", "sapporo_st", "odori", "susukino"]
+        poiIds: ["hnd", "cts", "terrace88", "sapporo_st", "odori", "susukino"]
       },
       {
         title: "Ngày 3 – 02/02 (Thứ 3): Sapporo ↔ Otaru",
@@ -471,7 +472,7 @@
         title: "Ngày 5 – 04/02 (Thứ 5): Khai mạc Lễ hội Tuyết → Tokyo",
         region: "Hokkaido → Tokyo", tagClass: "tag-hokkaido",
         items: [
-          "08:30 – 11:30: Tham dự buổi sáng khai mạc Lễ hội Tuyết Sapporo lần thứ 77 tại Công viên Odori.",
+          "08:30 – 11:30: Trả phòng Hotel TERRACE 88 trước 10:00 sáng, gửi hành lý tại Ga Sapporo. Tham dự buổi sáng khai mạc Lễ hội Tuyết Sapporo lần thứ 77 tại Công viên Odori.",
           "12:00: Ra sân bay CTS (JR Rapid Airport), mua quà Royce/Shiroi Koibito.",
           "15:30 – 17:10: Bay CTS → Haneda (HND). Về nhận phòng khu Ueno / Ga Tokyo / Ginza."
         ],
