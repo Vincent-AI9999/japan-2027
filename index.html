@@ -409,42 +409,58 @@
 
   <script>
     const pois = [
-      // Airports & Tokyo hubs
-      { id: "nrt", name: "Sân bay Narita (NRT)", region: "tokyo", lat: 35.7720, lng: 140.3929, desc: "Đáp 15:10 (31/01) & Bay về 19:20 (08/02)" },
-      { id: "hnd", name: "Sân bay Haneda (HND)", region: "tokyo", lat: 35.5494, lng: 139.7798, desc: "Bay đi Hokkaido 10:00 (01/02) & Về Tokyo 17:10 (04/02)" },
-      { id: "keikyu_hnd", name: "🏨 KEIKYU EX INN HANEDA (ĐÃ ĐẶT 31/01)", region: "tokyo", lat: 35.5460, lng: 139.7390, desc: "5-5-14 Haneda, cách cửa A2 ga Tenkubashi 3 phút đi bộ (có xe buýt miễn phí ra Haneda)" },
+      // Airports & Tokyo Haneda
+      { id: "nrt", name: "Sân bay Narita (NRT)", region: "tokyo", lat: 35.7720, lng: 140.3929, desc: "Đáp 15:10 (31/01) & Bay về 19:20 (08/02)", gmapQuery: "Narita+International+Airport" },
+      { id: "hnd", name: "Sân bay Haneda (HND)", region: "tokyo", lat: 35.5494, lng: 139.7798, desc: "Bay đi Hokkaido 10:00 (01/02) & Về Tokyo 17:10 (04/02)", gmapQuery: "Haneda+Airport+Terminal+2" },
+      { id: "keikyu_hnd", name: "🏨 KEIKYU EX INN HANEDA (ĐÃ ĐẶT 31/01)", region: "tokyo", lat: 35.5460, lng: 139.7390, desc: "5-5-14 Haneda, cách cửa A2 ga Tenkubashi 3 phút đi bộ (có xe buýt miễn phí ra Haneda)", gmapQuery: "KEIKYU+EX+INN+Haneda" },
       { id: "ashiyu", name: "♨️ Footbath Sky Deck (Ngâm chân – HICity Zone E)", region: "tokyo", lat: 35.5456, lng: 139.7446, desc: "Sân thượng Zone E: ngâm chân nước nóng miễn phí ngắm máy bay (05:30–23:30)", gmapQuery: "Footbath+Sky+Deck+Haneda+Innovation+City" },
-      { id: "hicity", name: "🍽️ Haneda Innovation City & Airport Garden", region: "tokyo", lat: 35.5453, lng: 139.7444, desc: "Quán ăn ngon: HANEDA SKY BREWING, Hanayama Udon, Yabaton, Yakiniku Heijoen" },
+      { id: "sky_brewing", name: "🍽️ HANEDA SKY BREWING (HICity Zone D 2F)", region: "tokyo", lat: 35.5451, lng: 139.7440, desc: "Nhà hàng rộng cho gia đình & bia thủ công (11:00–23:00)", gmapQuery: "HANEDA+SKY+BREWING+Haneda+Innovation+City" },
+      { id: "hanayama", name: "🍽️ Hanayama Udon (Haneda Airport Garden 1F)", region: "tokyo", lat: 35.5440, lng: 139.7675, desc: "Mì Udon bản to dẹt trứ danh (tối 17:00–22:00)", gmapQuery: "Godaime+Hanayama+Udon+Haneda+Airport+Garden" },
+      { id: "yabaton", name: "🍽️ Misokatsu Yabaton (Haneda Airport Garden 1F)", region: "tokyo", lat: 35.5439, lng: 139.7673, desc: "Thịt heo chiên giòn sốt miso (11:00–22:00)", gmapQuery: "Yabaton+Haneda+Airport+Garden" },
+      { id: "heijoen", name: "🍽️ Yakiniku Heijoen (Haneda Airport Garden 2F)", region: "tokyo", lat: 35.5441, lng: 139.7677, desc: "Thịt nướng Wagyu (11:00–22:30, last order 21:30)", gmapQuery: "Heijoen+Haneda+Airport+Garden" },
 
       // Hokkaido
-      { id: "cts", name: "Sân bay New Chitose (CTS)", region: "hokkaido", lat: 42.7752, lng: 141.6923, desc: "Đến 11:35 (01/02) & Bay về 15:30 (04/02)" },
+      { id: "cts", name: "Sân bay New Chitose (CTS)", region: "hokkaido", lat: 42.7752, lng: 141.6923, desc: "Đến 11:35 (01/02) & Bay về 15:30 (04/02)", gmapQuery: "New+Chitose+Airport" },
       { id: "terrace88", name: "🏨 Hotel TERRACE 88 (ĐÃ ĐẶT 01–04/02)", region: "hokkaido", lat: 43.0491, lng: 141.3461, desc: "Chuo-ku Minami 8-jo Nishi 8-chome 522-6, Sapporo (Check-out trước 10:00 04/02)" },
-      { id: "sapporo_st", name: "Ga Sapporo", region: "hokkaido", lat: 43.0687, lng: 141.3508, desc: "Trung tâm di chuyển đi Otaru & sân bay CTS" },
-      { id: "odori", name: "Công viên Odori & Tháp TV", region: "hokkaido", lat: 43.0609, lng: 141.3564, desc: "Điểm chính Lễ hội Tuyết Sapporo (khai mạc 04/02)" },
-      { id: "susukino", name: "Khu Susukino & Tanukikoji", region: "hokkaido", lat: 43.0555, lng: 141.3533, desc: "Ăn cua, Miso Ramen, phố mua sắm & tượng băng" },
-      { id: "otaru_canal", name: "Kênh đào Otaru & Sankaku Market", region: "hokkaido", lat: 43.1995, lng: 141.0017, desc: "Tham quan ngày 02/02 – Hải sản tươi & phố cổ tuyết" },
-      { id: "sakaimachi", name: "Phố cổ Sakaimachi & Bảo tàng Hộp nhạc", region: "hokkaido", lat: 43.1912, lng: 141.0068, desc: "Thủy tinh Kitaichi Glass, bánh LeTAO" },
-      { id: "shiroi", name: "Công viên Shiroi Koibito", region: "hokkaido", lat: 43.0886, lng: 141.2712, desc: "Nhà máy Chocolate lên đèn buổi chiều tối 02/02" },
-      { id: "noboribetsu", name: "Noboribetsu Jigokudani (PA A)", region: "hokkaido", lat: 42.4979, lng: 141.1489, desc: "Thung lũng Địa ngục & tắm Onsen (03/02)" },
-      { id: "toya", name: "Hồ Toya (PA A)", region: "hokkaido", lat: 42.5637, lng: 140.8226, desc: "Hồ không đóng băng mùa đông (03/02)" },
-      { id: "asahiyama", name: "Vườn thú Asahiyama (PA B)", region: "hokkaido", lat: 43.7681, lng: 142.4796, desc: "Diễu hành chim cánh cụt trong tuyết (03/02)" },
+      { id: "sapporo_st", name: "Ga Sapporo", region: "hokkaido", lat: 43.0687, lng: 141.3508, desc: "Trung tâm di chuyển đi Otaru & sân bay CTS", gmapQuery: "Sapporo+Station" },
+      { id: "clock_tower", name: "Tháp đồng hồ Sapporo & Akarenga", region: "hokkaido", lat: 43.0626, lng: 141.3536, desc: "Biểu tượng lịch sử trung tâm Sapporo", gmapQuery: "Sapporo+Clock+Tower" },
+      { id: "odori", name: "Công viên Odori & Tháp TV", region: "hokkaido", lat: 43.0609, lng: 141.3564, desc: "Điểm chính Lễ hội Tuyết Sapporo (khai mạc 04/02)", gmapQuery: "Odori+Park+Sapporo" },
+      { id: "susukino", name: "Khu Susukino & Phố Tanukikoji", region: "hokkaido", lat: 43.0555, lng: 141.3533, desc: "Phố mua sắm mái vòm & tượng băng", gmapQuery: "Tanukikoji+Shopping+Street+Sapporo" },
+      { id: "ramen_yokocho", name: "🍽️ Ngõ mì Ramen Yokocho (Susukino)", region: "hokkaido", lat: 43.0545, lng: 141.3543, desc: "Miso Ramen trứ danh Sapporo", gmapQuery: "Ganso+Sapporo+Ramen+Street+Susukino" },
+      { id: "kani_honke", name: "🍽️ Nhà hàng Cua Kani Honke (Susukino)", region: "hokkaido", lat: 43.0540, lng: 141.3537, desc: "Thưởng thức cua hoàng đế & cua tuyết Hokkaido", gmapQuery: "Sapporo+Kani+Honke+Susukino" },
+      { id: "daruma", name: "🍽️ Thịt cừu nướng Daruma Jingisukan", region: "hokkaido", lat: 43.0533, lng: 141.3516, desc: "Đặc sản thịt cừu nướng Hokkaido tại Susukino", gmapQuery: "Jingisukan+Daruma+Main+Shop+Susukino" },
+      { id: "otaru_canal", name: "Kênh đào Otaru", region: "hokkaido", lat: 43.1995, lng: 141.0017, desc: "Tham quan ngày 02/02 – Phố cổ tuyết", gmapQuery: "Otaru+Canal" },
+      { id: "sankaku", name: "🍽️ Chợ hải sản Sankaku Market (Otaru)", region: "hokkaido", lat: 43.1972, lng: 140.9922, desc: "Cơm hải sản tươi Kaisendon ngay cạnh ga Otaru", gmapQuery: "Sankaku+Market+Otaru" },
+      { id: "sakaimachi", name: "Phố cổ Sakaimachi & Bảo tàng Hộp nhạc", region: "hokkaido", lat: 43.1912, lng: 141.0068, desc: "Thủy tinh Kitaichi Glass & Bảo tàng Hộp nhạc", gmapQuery: "Otaru+Music+Box+Museum" },
+      { id: "letao", name: "🍽️ Bánh phô mai LeTAO Main Store (Otaru)", region: "hokkaido", lat: 43.1916, lng: 141.0074, desc: "Thử bánh Double Fromage nổi tiếng", gmapQuery: "LeTAO+Main+Store+Otaru" },
+      { id: "shiroi", name: "Công viên Chocolate Shiroi Koibito", region: "hokkaido", lat: 43.0886, lng: 141.2712, desc: "Nhà máy Chocolate lên đèn buổi chiều tối 02/02", gmapQuery: "Shiroi+Koibito+Park+Sapporo" },
+      { id: "suage", name: "🍽️ Súp cà ri Suage+ (Susukino)", region: "hokkaido", lat: 43.0558, lng: 141.3536, desc: "Món Soup Curry đặc sản Sapporo", gmapQuery: "Soup+Curry+Suage+Plus+Sapporo" },
+      { id: "noboribetsu", name: "Noboribetsu Jigokudani (PA A)", region: "hokkaido", lat: 42.4979, lng: 141.1489, desc: "Thung lũng Địa ngục & tắm Onsen (03/02)", gmapQuery: "Noboribetsu+Jigokudani" },
+      { id: "toya", name: "Hồ Toya (PA A)", region: "hokkaido", lat: 42.5637, lng: 140.8226, desc: "Hồ không đóng băng mùa đông (03/02)", gmapQuery: "Lake+Toya+Hokkaido" },
+      { id: "asahiyama", name: "Vườn thú Asahiyama (PA B)", region: "hokkaido", lat: 43.7681, lng: 142.4796, desc: "Diễu hành chim cánh cụt trong tuyết (03/02)", gmapQuery: "Asahiyama+Zoo" },
+      { id: "teine_ski", name: "Khu trượt tuyết Sapporo Teine", region: "hokkaido", lat: 43.0815, lng: 141.2015, desc: "Trượt tuyết / chơi tuyết gần Sapporo (03/02)", gmapQuery: "Sapporo+Teine+Ski+Resort" },
 
       // Mt Fuji
-      { id: "chureito", name: "Chureito Pagoda (Arakurayama)", region: "fuji", lat: 35.5012, lng: 138.8014, desc: "Góc chụp biểu tượng chùa 5 tầng & Phú Sĩ (05/02)" },
-      { id: "oshino", name: "Làng cổ Oshino Hakkai", region: "fuji", lat: 35.4599, lng: 138.8327, desc: "Hồ nước suối băng tan trong vắt (05/02)" },
-      { id: "oishi", name: "Công viên Oishi (Hồ Kawaguchiko)", region: "fuji", lat: 35.5227, lng: 138.7460, desc: "Ngắm toàn cảnh Phú Sĩ soi bóng hồ (05/02)" },
-      { id: "honcho", name: "Phố Honcho & Lawson Kawaguchiko", region: "fuji", lat: 35.4952, lng: 138.8041, desc: "Góc chụp đường phố hướng thẳng về núi Phú Sĩ" },
+      { id: "chureito", name: "Chureito Pagoda (Arakurayama)", region: "fuji", lat: 35.5012, lng: 138.8014, desc: "Góc chụp biểu tượng chùa 5 tầng & Phú Sĩ (05/02)", gmapQuery: "Chureito+Pagoda" },
+      { id: "oshino", name: "Làng cổ Oshino Hakkai", region: "fuji", lat: 35.4599, lng: 138.8327, desc: "Hồ nước suối băng tan trong vắt (05/02)", gmapQuery: "Oshino+Hakkai" },
+      { id: "oishi", name: "Công viên Oishi (Hồ Kawaguchiko)", region: "fuji", lat: 35.5227, lng: 138.7460, desc: "Ngắm toàn cảnh Phú Sĩ soi bóng hồ (05/02)", gmapQuery: "Oishi+Park+Kawaguchiko" },
+      { id: "honcho", name: "Phố Honcho (Shimoyoshida)", region: "fuji", lat: 35.4952, lng: 138.8041, desc: "Góc chụp đường phố hướng thẳng về núi Phú Sĩ", gmapQuery: "Shimoyoshida+Honcho+Street" },
+      { id: "lawson_fuji", name: "Lawson Kawaguchiko Station", region: "fuji", lat: 35.4986, lng: 138.7686, desc: "Điểm check-in Lawson trước núi Phú Sĩ", gmapQuery: "Lawson+Kawaguchiko+Station" },
 
-      // Tokyo Sightseeing
-      { id: "ueno", name: "Ueno / Ga Tokyo / Ginza (Khách sạn)", region: "tokyo", lat: 35.7116, lng: 139.7745, desc: "Khu vực lưu trú 04–08/02, tiện đi NRT & HND" },
-      { id: "sensoji", name: "Chùa Senso-ji (Asakusa)", region: "tokyo", lat: 35.7148, lng: 139.7967, desc: "Đi lễ Mùng 1 Tết (06/02)" },
-      { id: "skytree", name: "Tokyo Skytree", region: "tokyo", lat: 35.7101, lng: 139.8107, desc: "Chụp ảnh tháp từ bờ sông Sumida (06/02)" },
-      { id: "akihabara", name: "Akihabara", region: "tokyo", lat: 35.6984, lng: 139.7731, desc: "Đồ điện tử, anime/figure (06/02)" },
-      { id: "shibuya", name: "Shibuya Crossing & Shibuya Sky", region: "tokyo", lat: 35.6595, lng: 139.7004, desc: "Ngắm Tokyo về đêm từ trên cao (06/02)" },
-      { id: "meiji", name: "Đền Meiji Jingu & Harajuku", region: "tokyo", lat: 35.6764, lng: 139.6993, desc: "Rừng cây yên bình & phố thời trang (07/02)" },
-      { id: "odaiba", name: "Odaiba & teamLab", region: "tokyo", lat: 35.6254, lng: 139.7755, desc: "Tượng Gundam, cầu Rainbow Bridge (07/02)" },
-      { id: "shinjuku", name: "Shinjuku", region: "tokyo", lat: 35.6938, lng: 139.7034, desc: "Ăn tối & mua sắm Don Quijote (07/02)" },
-      { id: "palace", name: "Hoàng cung Tokyo (East Gardens)", region: "tokyo", lat: 35.6870, lng: 139.7568, desc: "Dạo nhẹ & mua sắm trước khi ra NRT (08/02)" }
+      // Tokyo Sightseeing & Dining
+      { id: "ginza", name: "Khu Ginza (Gợi ý khách sạn 04–08/02)", region: "tokyo", lat: 35.6717, lng: 139.7650, desc: "Trung tâm mua sắm, tiện đi Haneda & Narita", gmapQuery: "Ginza+Tokyo" },
+      { id: "omoide", name: "🍽️ Phố ẩm thực Omoide Yokocho (Shinjuku)", region: "tokyo", lat: 35.6929, lng: 139.6996, desc: "Phố xiên nướng Yakitori truyền thống buổi tối", gmapQuery: "Omoide+Yokocho+Shinjuku" },
+      { id: "sensoji", name: "Chùa Senso-ji & Phố Nakamise (Asakusa)", region: "tokyo", lat: 35.7148, lng: 139.7967, desc: "Đi lễ Mùng 1 Tết (06/02)", gmapQuery: "Senso-ji+Asakusa+Tokyo" },
+      { id: "skytree", name: "Tokyo Skytree", region: "tokyo", lat: 35.7101, lng: 139.8107, desc: "Chụp ảnh tháp từ bờ sông Sumida (06/02)", gmapQuery: "Tokyo+Skytree" },
+      { id: "akihabara", name: "Akihabara", region: "tokyo", lat: 35.6984, lng: 139.7731, desc: "Đồ điện tử, anime/figure (06/02)", gmapQuery: "Akihabara+Electric+Town" },
+      { id: "ameyoko", name: "Công viên Ueno & Chợ Ameyoko", region: "tokyo", lat: 35.7116, lng: 139.7745, desc: "Chợ ẩm thực & mua sắm bình dân (06/02)", gmapQuery: "Ameyoko+Shopping+District+Ueno" },
+      { id: "shibuya", name: "Shibuya Crossing & Shibuya Sky", region: "tokyo", lat: 35.6595, lng: 139.7004, desc: "Ngắm Tokyo về đêm từ trên cao (06/02)", gmapQuery: "Shibuya+Sky+Tokyo" },
+      { id: "meiji", name: "Đền Meiji Jingu", region: "tokyo", lat: 35.6764, lng: 139.6993, desc: "Rừng cây yên bình giữa lòng Tokyo (07/02)", gmapQuery: "Meiji+Jingu+Shrine+Tokyo" },
+      { id: "harajuku", name: "Phố Harajuku (Takeshita Street)", region: "tokyo", lat: 35.6716, lng: 139.7031, desc: "Phố thời trang & đồ ăn vặt (07/02)", gmapQuery: "Takeshita+Street+Harajuku" },
+      { id: "odaiba", name: "Odaiba (Gundam Unicorn & Rainbow Bridge)", region: "tokyo", lat: 35.6254, lng: 139.7755, desc: "Tượng Gundam khổng lồ & vịnh Tokyo (07/02)", gmapQuery: "DiverCity+Tokyo+Plaza+Gundam" },
+      { id: "teamlab", name: "Bảo tàng số teamLab Planets TOKYO", region: "tokyo", lat: 35.6491, lng: 139.7897, desc: "Nghệ thuật ánh sáng tương tác (đặt vé trước)", gmapQuery: "teamLab+Planets+TOKYO" },
+      { id: "donki_shinjuku", name: "Don Quijote Shinjuku Kabukicho", region: "tokyo", lat: 35.6945, lng: 139.7016, desc: "Mua sắm quà bánh, mỹ phẩm miễn thuế (07/02)", gmapQuery: "MEGA+Don+Quijote+Shinjuku+Kabukicho" },
+      { id: "palace", name: "Hoàng cung Tokyo (East Gardens)", region: "tokyo", lat: 35.6870, lng: 139.7568, desc: "Dạo nhẹ buổi sáng trước khi ra sân bay (08/02)", gmapQuery: "Imperial+Palace+East+Gardens+Tokyo" }
     ];
 
     const daysData = [
@@ -456,7 +472,7 @@
           "16:30 – 18:15: Đi tàu/xe buýt về nhận phòng tại KEIKYU EX INN HANEDA (ga Tenkubashi, cửa A2).",
           "Tối (18:30–21:30): Đi bộ 3–5p sang Haneda Innovation City (HANEDA SKY BREWING 2F 11:00–23:00; ngâm chân miễn phí Zone E tầng thượng 05:30–23:30) hoặc 1 trạm sang Terminal 3 – Haneda Airport Garden (Hanayama Udon 1F 17:00–22:00, Yabaton 1F 11:00–22:00, Yakiniku Heijoen 2F 11:00–22:30)."
         ],
-        poiIds: ["nrt", "keikyu_hnd", "ashiyu", "hicity"]
+        poiIds: ["nrt", "keikyu_hnd", "ashiyu", "sky_brewing", "hanayama", "yabaton", "heijoen"]
       },
       {
         title: "Ngày 2 – 01/02 (Thứ 2): Tokyo (Haneda) → Sapporo",
@@ -466,9 +482,9 @@
           "10:00 – 11:35: Bay Haneda (HND) → New Chitose (CTS).",
           "12:15 – 13:15: Tàu JR Rapid Airport về Ga Sapporo, về nhận phòng tại Hotel TERRACE 88 (Minami 8-jo Nishi 8-chome).",
           "Chiều: Tháp đồng hồ, Akarenga, Công viên Odori & Tháp TV Sapporo.",
-          "Tối: Susukino & phố Tanukikoji (Cua Hokkaido, Miso Ramen, Jingisukan)."
+          "Tối: Susukino & phố Tanukikoji (Cua Kani Honke, Miso Ramen Yokocho, thịt cừu nướng Daruma)."
         ],
-        poiIds: ["hnd", "cts", "terrace88", "sapporo_st", "odori", "susukino"]
+        poiIds: ["hnd", "cts", "terrace88", "sapporo_st", "clock_tower", "odori", "susukino", "kani_honke", "ramen_yokocho", "daruma"]
       },
       {
         title: "Ngày 3 – 02/02 (Thứ 3): Sapporo ↔ Otaru",
@@ -477,18 +493,18 @@
           "08:30: Đi tàu JR từ Ga Sapporo ra Otaru (~40 phút).",
           "Sáng – Trưa: Kênh đào Otaru, Chợ hải sản Sankaku, Phố cổ Sakaimachi, Bảo tàng Hộp nhạc, bánh LeTAO.",
           "16:00: Ghé Công viên Chocolate Shiroi Koibito lên đèn buổi tối.",
-          "Tối: Về Sapporo ăn Súp cà ri."
+          "Tối: Về Sapporo ăn Súp cà ri Suage+."
         ],
-        poiIds: ["otaru_canal", "sakaimachi", "shiroi"]
+        poiIds: ["otaru_canal", "sankaku", "sakaimachi", "letao", "shiroi", "suage"]
       },
       {
         title: "Ngày 4 – 03/02 (Thứ 4): Ngoại ô Hokkaido",
         region: "Hokkaido", tagClass: "tag-hokkaido",
         items: [
           "Phương án A (Thuê xe riêng/tour): Noboribetsu Jigokudani & Hồ Toya, tắm Onsen.",
-          "Phương án B: Vườn thú Asahiyama (chim cánh cụt đi bộ trong tuyết) + Biei, hoặc trượt tuyết."
+          "Phương án B: Vườn thú Asahiyama (chim cánh cụt đi bộ trong tuyết) + Biei, hoặc trượt tuyết Sapporo Teine."
         ],
-        poiIds: ["noboribetsu", "toya", "asahiyama"]
+        poiIds: ["noboribetsu", "toya", "asahiyama", "teine_ski"]
       },
       {
         title: "Ngày 5 – 04/02 (Thứ 5): Khai mạc Lễ hội Tuyết → Tokyo",
@@ -496,19 +512,19 @@
         items: [
           "08:30 – 11:30: Trả phòng Hotel TERRACE 88 trước 10:00 sáng, gửi hành lý tại Ga Sapporo. Tham dự buổi sáng khai mạc Lễ hội Tuyết Sapporo lần thứ 77 tại Công viên Odori.",
           "12:00: Ra sân bay CTS (JR Rapid Airport), mua quà Royce/Shiroi Koibito.",
-          "15:30 – 17:10: Bay CTS → Haneda (HND). Về nhận phòng khu Ueno / Ga Tokyo / Ginza."
+          "15:30 – 17:10: Bay CTS → Haneda (HND). Về nhận phòng khu Ginza / Tsukiji / Kayabacho, tối dạo ăn xiên nướng Omoide Yokocho."
         ],
-        poiIds: ["odori", "cts", "hnd", "ueno"]
+        poiIds: ["odori", "sapporo_st", "cts", "hnd", "ginza", "omoide"]
       },
       {
         title: "Ngày 6 – 05/02 (Thứ 6): Thuê xe 1 ngày đi Núi Phú Sĩ",
         region: "Núi Phú Sĩ", tagClass: "tag-fuji",
         items: [
-          "07:00 – 07:30: Xe riêng 7 chỗ đón tại khách sạn Tokyo.",
-          "09:30 – 16:00: Chureito Pagoda, Làng cổ Oshino Hakkai, Oishi Park (Hồ Kawaguchiko), Phố Honcho / Lawson.",
+          "07:00 – 07:30: Xe riêng đón tại khách sạn Tokyo.",
+          "09:30 – 16:00: Chureito Pagoda, Làng cổ Oshino Hakkai, Oishi Park (Hồ Kawaguchiko), Phố Honcho & Lawson Kawaguchiko.",
           "19:00: Về lại Tokyo ăn tối Yakiniku / Shabu-shabu."
         ],
-        poiIds: ["chureito", "oshino", "oishi", "honcho"]
+        poiIds: ["chureito", "oshino", "oishi", "honcho", "lawson_fuji"]
       },
       {
         title: "Ngày 7 – 06/02 (Thứ 7 – Mùng 1 Tết): Tokyo truyền thống",
@@ -518,27 +534,27 @@
           "Chiều: Akihabara hoặc Công viên Ueno & Chợ Ameyoko.",
           "Tối: Shibuya Crossing, tượng Hachiko, đài quan sát Shibuya Sky."
         ],
-        poiIds: ["sensoji", "skytree", "akihabara", "shibuya"]
+        poiIds: ["sensoji", "skytree", "akihabara", "ameyoko", "shibuya"]
       },
       {
         title: "Ngày 8 – 07/02 (CN): Tokyo hiện đại & Mua sắm",
         region: "Tokyo", tagClass: "tag-tokyo",
         items: [
-          "Sáng: Đền Meiji Jingu → dạo Harajuku & Omotesando.",
-          "Chiều: Odaiba (Gundam, Rainbow Bridge) hoặc teamLab Planets / Borderless.",
+          "Sáng: Đền Meiji Jingu → dạo Harajuku (Takeshita Street) & Omotesando.",
+          "Chiều: Odaiba (Gundam, Rainbow Bridge) hoặc bảo tàng số teamLab Planets.",
           "Tối: Mua sắm Don Quijote & ăn tối tại Shinjuku."
         ],
-        poiIds: ["meiji", "odaiba", "shinjuku"]
+        poiIds: ["meiji", "harajuku", "odaiba", "teamlab", "donki_shinjuku"]
       },
       {
         title: "Ngày 9 – 08/02 (Thứ 2): Mua sắm → Bay về TP.HCM",
         region: "Tokyo", tagClass: "tag-tokyo",
         items: [
-          "09:00 – 14:30: Dạo Hoàng cung Tokyo (East Gardens) & mua sắm phút chót tại Ginza / Ueno / Ga Tokyo.",
-          "15:00: Lên tàu Keisei Skyliner / Narita Express ra sân bay Narita.",
+          "09:00 – 14:30: Dạo Hoàng cung Tokyo (East Gardens) & mua sắm phút chót tại Ginza.",
+          "15:00: Ra sân bay Narita (Narita Express từ Ga Tokyo / Keisei Skyliner từ Ueno / xe buýt sân bay từ Ginza).",
           "19:20 – 00:15 (+1): Bay NRT → SGN."
         ],
-        poiIds: ["palace", "ueno", "nrt"]
+        poiIds: ["palace", "ginza", "nrt"]
       }
     ];
 
