@@ -180,17 +180,30 @@
       border-top: 1px dashed var(--border);
     }
     .poi-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       background: #eff6ff;
       color: #1d4ed8;
       border: 1px solid #bfdbfe;
       padding: 4px 10px;
       border-radius: 999px;
-      font-size: 0.79rem;
+      font-size: 0.8rem;
       font-weight: 600;
-      cursor: pointer;
       transition: background 0.15s;
     }
-    .poi-chip:hover { background: #dbeafe; }
+    .poi-chip span { cursor: pointer; }
+    .poi-chip span:hover { text-decoration: underline; }
+    .poi-gmap {
+      background: #1d4ed8;
+      color: #ffffff !important;
+      text-decoration: none;
+      font-size: 0.72rem;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+    .poi-gmap:hover { background: #1e40af; }
 
     /* Tables & Info Sections */
     .grid-2 {
@@ -535,7 +548,9 @@
       card.className = "day-card";
       const chips = d.poiIds.map(pid => {
         const p = pois.find(x => x.id === pid);
-        return p ? `<span class="poi-chip" onclick="focusPoi('${p.id}')">📍 ${p.name}</span>` : "";
+        if (!p) return "";
+        const gmapUrl = `https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lng}`;
+        return `<div class="poi-chip"><span onclick="focusPoi('${p.id}')">📍 ${p.name}</span><a class="poi-gmap" href="${gmapUrl}" target="_blank" rel="noopener">Maps ↗</a></div>`;
       }).join("");
       card.innerHTML = `
         <div class="day-header">
