@@ -413,7 +413,8 @@
       { id: "nrt", name: "Sân bay Narita (NRT)", region: "tokyo", lat: 35.7720, lng: 140.3929, desc: "Đáp 15:10 (31/01) & Bay về 19:20 (08/02)" },
       { id: "hnd", name: "Sân bay Haneda (HND)", region: "tokyo", lat: 35.5494, lng: 139.7798, desc: "Bay đi Hokkaido 10:00 (01/02) & Về Tokyo 17:10 (04/02)" },
       { id: "keikyu_hnd", name: "🏨 KEIKYU EX INN HANEDA (ĐÃ ĐẶT 31/01)", region: "tokyo", lat: 35.5460, lng: 139.7390, desc: "5-5-14 Haneda, cách cửa A2 ga Tenkubashi 3 phút đi bộ (có xe buýt miễn phí ra Haneda)" },
-      { id: "hicity", name: "🍽️ Haneda Innovation City & Airport Garden", region: "tokyo", lat: 35.5453, lng: 139.7444, desc: "Quán ăn ngon: HANEDA SKY BREWING, Hanayama Udon, Yabaton, Yakiniku Heijoen & bồn ngâm chân" },
+      { id: "ashiyu", name: "♨️ Footbath Sky Deck (Ngâm chân – HICity Zone E)", region: "tokyo", lat: 35.5456, lng: 139.7446, desc: "Sân thượng Zone E: ngâm chân nước nóng miễn phí ngắm máy bay (05:30–23:30)", gmapQuery: "Footbath+Sky+Deck+Haneda+Innovation+City" },
+      { id: "hicity", name: "🍽️ Haneda Innovation City & Airport Garden", region: "tokyo", lat: 35.5453, lng: 139.7444, desc: "Quán ăn ngon: HANEDA SKY BREWING, Hanayama Udon, Yabaton, Yakiniku Heijoen" },
 
       // Hokkaido
       { id: "cts", name: "Sân bay New Chitose (CTS)", region: "hokkaido", lat: 42.7752, lng: 141.6923, desc: "Đến 11:35 (01/02) & Bay về 15:30 (04/02)" },
@@ -455,7 +456,7 @@
           "16:30 – 18:15: Đi tàu/xe buýt về nhận phòng tại KEIKYU EX INN HANEDA (ga Tenkubashi, cửa A2).",
           "Tối (18:30–21:30): Đi bộ 3–5p sang Haneda Innovation City (HANEDA SKY BREWING 2F 11:00–23:00; ngâm chân miễn phí Zone E tầng thượng 05:30–23:30) hoặc 1 trạm sang Terminal 3 – Haneda Airport Garden (Hanayama Udon 1F 17:00–22:00, Yabaton 1F 11:00–22:00, Yakiniku Heijoen 2F 11:00–22:30)."
         ],
-        poiIds: ["nrt", "keikyu_hnd", "hicity"]
+        poiIds: ["nrt", "keikyu_hnd", "ashiyu", "hicity"]
       },
       {
         title: "Ngày 2 – 01/02 (Thứ 2): Tokyo (Haneda) → Sapporo",
@@ -549,7 +550,9 @@
       const chips = d.poiIds.map(pid => {
         const p = pois.find(x => x.id === pid);
         if (!p) return "";
-        const gmapUrl = `https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lng}`;
+        const gmapUrl = p.gmapQuery
+          ? `https://www.google.com/maps/search/?api=1&query=${p.gmapQuery}`
+          : `https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lng}`;
         return `<div class="poi-chip"><span onclick="focusPoi('${p.id}')">📍 ${p.name}</span><a class="poi-gmap" href="${gmapUrl}" target="_blank" rel="noopener">Maps ↗</a></div>`;
       }).join("");
       card.innerHTML = `
@@ -593,7 +596,9 @@
           opacity: 1,
           fillOpacity: 0.95
         });
-        const gmapUrl = `https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lng}`;
+        const gmapUrl = p.gmapQuery
+          ? `https://www.google.com/maps/search/?api=1&query=${p.gmapQuery}`
+          : `https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lng}`;
         marker.bindPopup(`
           <div style="min-width:190px;">
             <strong style="color:#1b365d; font-size:0.95rem;">${p.name}</strong><br/>
