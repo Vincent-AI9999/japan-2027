@@ -320,13 +320,13 @@
         </table>
 
         <div class="alert">
-          <strong>⚠️ Lưu ý đổi sân bay (31/01 → 01/02):</strong> Bạn hạ cánh tại <strong>Narita (NRT)</strong> nhưng sáng hôm sau bay từ <strong>Haneda (HND)</strong>. Chiều 31/01 nên đi thẳng Airport Limousine Bus hoặc tàu về ngủ ở khu <strong>Shinagawa / Hamamatsucho / gần Haneda</strong> (~75–90 phút) để sáng 01/02 ra Haneda chỉ mất 15–20 phút.
+          <strong>⚠️ Lưu ý đổi sân bay (31/01 → 01/02):</strong> Bạn hạ cánh tại <strong>Narita (NRT)</strong> lúc 15:10 ngày 31/01 và đã đặt khách sạn ngay sát Haneda là <strong>KEIKYU EX INN HANEDA</strong> (ga Tenkubashi). Sáng 01/02 bay 10:00 từ Haneda Terminal 2, nhớ trả phòng sớm lúc ~08:00–08:15 để đi xe buýt miễn phí của khách sạn ra sân bay.
         </div>
 
         <div class="alert alert-info">
-          <strong>🏨 Gợi ý khu vực đặt khách sạn cho 4 người:</strong>
+          <strong>🏨 Khách sạn đã đặt & Gợi ý khu vực cho 8 người:</strong>
           <ul class="clean" style="margin-top:6px;">
-            <li><strong>Đêm 31/01 (1 đêm):</strong> Quanh ga Shinagawa, Hamamatsucho hoặc khu Haneda.</li>
+            <li><strong>Đêm 31/01 (1 đêm – ĐÃ ĐẶT):</strong> <strong>KEIKYU EX INN HANEDA</strong> (5-5-14 Haneda, Ota-ku, cách cửa A2 ga Tenkubashi 3 phút đi bộ; có xe buýt miễn phí ra thẳng Haneda Terminal 1/2/3).</li>
             <li><strong>Đêm 01/02 – 03/02 (3 đêm tại Hokkaido – ĐÃ ĐẶT):</strong> <strong>Hotel TERRACE 88</strong> (Chuo-ku Minami 8-jo Nishi 8-chome 522-6, Sapporo; 2 PN, 5 giường, 2 phòng tắm riêng; Check-out trước 10:00 sáng 04/02).</li>
             <li><strong>Đêm 04/02 – 07/02 (4 đêm tại Tokyo):</strong> Ưu tiên khu <strong>Ginza / Tsukiji / Kayabacho</strong> — thuận tiện cả chiều về từ Haneda lẫn chiều đi Narita ngày về.</li>
           </ul>
@@ -393,7 +393,8 @@
       // Airports & Tokyo hubs
       { id: "nrt", name: "Sân bay Narita (NRT)", region: "tokyo", lat: 35.7720, lng: 140.3929, desc: "Đáp 15:10 (31/01) & Bay về 19:20 (08/02)" },
       { id: "hnd", name: "Sân bay Haneda (HND)", region: "tokyo", lat: 35.5494, lng: 139.7798, desc: "Bay đi Hokkaido 10:00 (01/02) & Về Tokyo 17:10 (04/02)" },
-      { id: "shinagawa", name: "Ga Shinagawa (Ngủ đêm 31/01)", region: "tokyo", lat: 35.6285, lng: 139.7388, desc: "Khu vực lưu trú tiện nhất để sáng 01/02 ra Haneda" },
+      { id: "keikyu_hnd", name: "🏨 KEIKYU EX INN HANEDA (ĐÃ ĐẶT 31/01)", region: "tokyo", lat: 35.5460, lng: 139.7390, desc: "5-5-14 Haneda, cách cửa A2 ga Tenkubashi 3 phút đi bộ (có xe buýt miễn phí ra Haneda)" },
+      { id: "hicity", name: "🍽️ Haneda Innovation City & Airport Garden", region: "tokyo", lat: 35.5453, lng: 139.7444, desc: "Quán ăn ngon: HANEDA SKY BREWING, Hanayama Udon, Yabaton, Yakiniku Heijoen & bồn ngâm chân" },
 
       // Hokkaido
       { id: "cts", name: "Sân bay New Chitose (CTS)", region: "hokkaido", lat: 42.7752, lng: 141.6923, desc: "Đến 11:35 (01/02) & Bay về 15:30 (04/02)" },
@@ -428,19 +429,20 @@
 
     const daysData = [
       {
-        title: "Ngày 1 – 31/01 (CN): TP.HCM → Tokyo (Narita)",
+        title: "Ngày 1 – 31/01 (CN): TP.HCM → Narita → KEIKYU EX INN HANEDA",
         region: "Tokyo", tagClass: "tag-tokyo",
         items: [
           "07:30 – 15:10: Bay SGN → Narita (NRT). Nhập cảnh qua Joint Kiosk & lấy hành lý.",
-          "16:30 – 18:00: Về khách sạn khu Shinagawa / Hamamatsucho / gần Haneda.",
-          "Tối: Ăn tối nhẹ (ramen/izakaya) và nghỉ ngơi sớm."
+          "16:30 – 18:15: Đi tàu/xe buýt về nhận phòng tại KEIKYU EX INN HANEDA (ga Tenkubashi, cửa A2).",
+          "Tối: Dạo Haneda Innovation City (ngâm chân miễn phí ngắm máy bay, ăn HANEDA SKY BREWING) hoặc sang Haneda Airport Garden (Hanayama Udon, Yabaton, Yakiniku Heijoen)."
         ],
-        poiIds: ["nrt", "shinagawa"]
+        poiIds: ["nrt", "keikyu_hnd", "hicity"]
       },
       {
         title: "Ngày 2 – 01/02 (Thứ 2): Tokyo (Haneda) → Sapporo",
         region: "Hokkaido", tagClass: "tag-hokkaido",
         items: [
+          "08:00 – 08:15: Trả phòng sớm, đi xe buýt miễn phí của khách sạn ra Haneda Terminal 2.",
           "10:00 – 11:35: Bay Haneda (HND) → New Chitose (CTS).",
           "12:15 – 13:15: Tàu JR Rapid Airport về Ga Sapporo, về nhận phòng tại Hotel TERRACE 88 (Minami 8-jo Nishi 8-chome).",
           "Chiều: Tháp đồng hồ, Akarenga, Công viên Odori & Tháp TV Sapporo.",
