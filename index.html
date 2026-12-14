@@ -248,6 +248,82 @@
       font-size: 0.84rem;
     }
     .gmaps-link:hover { text-decoration: underline; }
+
+    /* Budget Tracker Styles */
+    .budget-summary {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .stat-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .stat-label { font-size: 0.82rem; color: var(--muted); font-weight: 600; }
+    .stat-val { font-size: 1.32rem; font-weight: 800; color: var(--primary); margin-top: 4px; }
+    .stat-sub { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+    .budget-form {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      background: #f8fafc;
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+    .budget-form input, .budget-form select {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      background: white;
+    }
+    .budget-form label { display: block; font-size: 0.76rem; font-weight: 700; color: #475569; margin-bottom: 4px; }
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.88rem;
+    }
+    .btn-primary:hover { opacity: 0.92; }
+    .btn-outline {
+      background: white;
+      color: var(--primary);
+      border: 1px solid var(--primary);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+    .btn-del {
+      background: #fee2e2;
+      color: #b91c1c;
+      border: none;
+      padding: 4px 9px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .budget-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .table-wrap { overflow-x: auto; }
   </style>
 </head>
 <body>
@@ -270,6 +346,7 @@
     <button class="tab-btn" onclick="switchTab('tab-flights', this)">✈️ Lịch Bay & Khách Sạn</button>
     <button class="tab-btn" onclick="switchTab('tab-fuji', this)">🗻 Thời Tiết Phú Sĩ</button>
     <button class="tab-btn" onclick="switchTab('tab-entry', this)">🛂 Thủ Tục Nhập Cảnh</button>
+    <button class="tab-btn" onclick="switchTab('tab-budget', this)">💰 Chi Phí 2 Nhà</button>
   </div>
 
   <div class="container">
@@ -402,6 +479,113 @@
             <li><strong>Bước 4 – Cổng Hải quan điện tử:</strong> Đi qua cổng điện tử ra ngoài (không cần nộp tờ khai giấy).</li>
             <li><strong>Lưu ý kiểm dịch & hoàn thuế:</strong> Không mang thịt/xúc xích/ruốc, trái cây tươi, hạt giống. Luôn mang hộ chiếu gốc có tem nhập cảnh khi đi mua sắm để làm hoàn thuế (Tax-Free).</li>
           </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 5: 2-FAMILY BUDGET TRACKER -->
+    <div id="tab-budget" class="tab-panel">
+      <div class="card">
+        <div class="budget-actions">
+          <div>
+            <h2 style="margin-bottom:2px;">Bảng Theo Dõi &amp; Chia Đôi Chi Phí (2 Gia Đình)</h2>
+            <p style="font-size:0.84rem; color:var(--muted);">Các khoản chọn <strong>Chung 2 nhà</strong> tự động chia 50/50. Dữ liệu lưu trên máy và có thể xuất link gửi qua Zalo.</p>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <label style="font-size:0.82rem; font-weight:600;">Tỷ giá 1 JPY =
+              <input id="jpyRate" type="number" value="170" style="width:70px; padding:5px 7px; border:1px solid #cbd5e1; border-radius:6px;" onchange="saveAndRenderBudget()" /> ₫
+            </label>
+            <button class="btn-primary" onclick="copyBudgetShareLink()">🔗 Copy link kèm bảng chi phí</button>
+            <button class="btn-outline" onclick="exportBudgetCSV()">📥 Tải CSV (Excel)</button>
+          </div>
+        </div>
+
+        <div class="budget-summary">
+          <div class="stat-box">
+            <div class="stat-label">Tổng chi phí toàn đoàn</div>
+            <div class="stat-val" id="sumTotal">0 ₫</div>
+            <div class="stat-sub" id="sumSharedSub">Trong đó chi chung: 0 ₫</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Chi phí phần Nhà 1 (Cường)</div>
+            <div class="stat-val" id="sumF1" style="color:#0284c7;">0 ₫</div>
+            <div class="stat-sub" id="paidF1Sub">Đã chi trực tiếp: 0 ₫</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Chi phí phần Nhà 2</div>
+            <div class="stat-val" id="sumF2" style="color:#059669;">0 ₫</div>
+            <div class="stat-sub" id="paidF2Sub">Đã chi trực tiếp: 0 ₫</div>
+          </div>
+          <div class="stat-box" style="background:#fff7ed; border-color:#fed7aa;">
+            <div class="stat-label">Cân đối thanh toán</div>
+            <div class="stat-val" id="settlementText" style="font-size:1.02rem; color:#c2410c;">Hai nhà đã cân bằng</div>
+            <div class="stat-sub">Tự động bù trừ các khoản chi hộ chung</div>
+          </div>
+        </div>
+
+        <div class="budget-form">
+          <div>
+            <label>Hạng mục</label>
+            <select id="bCat">
+              <option value="Khách sạn">🏨 Khách sạn</option>
+              <option value="Vé máy bay">✈️ Vé máy bay</option>
+              <option value="Di chuyển / Thuê xe">🚐 Di chuyển / Thuê xe</option>
+              <option value="Ăn uống">🍽️ Ăn uống</option>
+              <option value="Vé tham quan">🎟️ Vé tham quan</option>
+              <option value="Khác">🛍️ Khác</option>
+            </select>
+          </div>
+          <div>
+            <label>Tên khoản chi</label>
+            <input id="bName" type="text" placeholder="VD: Thuê xe đi Phú Sĩ..." />
+          </div>
+          <div>
+            <label>Số tiền</label>
+            <input id="bAmount" type="number" placeholder="VD: 15000000" />
+          </div>
+          <div>
+            <label>Đơn vị</label>
+            <select id="bCurrency">
+              <option value="VND">VNĐ (₫)</option>
+              <option value="JPY">Yên Nhật (¥)</option>
+            </select>
+          </div>
+          <div>
+            <label>Ai đã trả tiền?</label>
+            <select id="bPayer">
+              <option value="1">Nhà 1 (Cường)</option>
+              <option value="2">Nhà 2</option>
+            </select>
+          </div>
+          <div>
+            <label>Áp dụng cho</label>
+            <select id="bSplit">
+              <option value="shared">Chung 2 nhà (chia đôi 50/50)</option>
+              <option value="f1">Riêng Nhà 1</option>
+              <option value="f2">Riêng Nhà 2</option>
+            </select>
+          </div>
+          <div style="display:flex; align-items:end;">
+            <button class="btn-primary" style="width:100%;" onclick="addExpense()">+ Thêm khoản chi</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Hạng mục</th>
+                <th>Nội dung</th>
+                <th>Người trả</th>
+                <th>Phân bổ</th>
+                <th>Số tiền gốc</th>
+                <th>Quy đổi (VNĐ)</th>
+                <th>Mỗi nhà chịu</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="budgetBody"></tbody>
+          </table>
         </div>
       </div>
     </div>
@@ -667,6 +851,164 @@
       if (tabId === "tab-itinerary" && map) {
         setTimeout(() => map.invalidateSize(), 150);
       }
+    }
+
+    // ===== 2-FAMILY EXPENSE TRACKER =====
+    const BUDGET_KEY = "japan2027_budget_v1";
+    const defaultBudget = {
+      rate: 170,
+      items: [
+        { id: 1, cat: "Khách sạn", name: "Hotel TERRACE 88 (Sapporo 01–04/02)", amount: 29874954, cur: "VND", payer: "1", split: "shared" }
+      ]
+    };
+
+    function loadBudget() {
+      try {
+        const hash = window.location.hash || "";
+        if (hash.startsWith("#budget=")) {
+          const encoded = hash.slice(8);
+          const json = decodeURIComponent(escape(atob(encoded)));
+          const parsed = JSON.parse(json);
+          if (parsed && Array.isArray(parsed.items)) {
+            localStorage.setItem(BUDGET_KEY, JSON.stringify(parsed));
+            return parsed;
+          }
+        }
+        const saved = localStorage.getItem(BUDGET_KEY);
+        if (saved) return JSON.parse(saved);
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(defaultBudget));
+    }
+
+    let budgetData = loadBudget();
+    document.getElementById("jpyRate").value = budgetData.rate || 170;
+
+    function fmtVND(n) {
+      return Math.round(n).toLocaleString("vi-VN") + " ₫";
+    }
+
+    function saveAndRenderBudget() {
+      budgetData.rate = parseFloat(document.getElementById("jpyRate").value) || 170;
+      localStorage.setItem(BUDGET_KEY, JSON.stringify(budgetData));
+      renderBudget();
+    }
+
+    function addExpense() {
+      const cat = document.getElementById("bCat").value;
+      const name = document.getElementById("bName").value.trim();
+      const amount = parseFloat(document.getElementById("bAmount").value);
+      const cur = document.getElementById("bCurrency").value;
+      const payer = document.getElementById("bPayer").value;
+      const split = document.getElementById("bSplit").value;
+      if (!name || isNaN(amount) || amount <= 0) {
+        alert("Vui lòng nhập tên khoản chi và số tiền hợp lệ!");
+        return;
+      }
+      budgetData.items.push({ id: Date.now(), cat, name, amount, cur, payer, split });
+      document.getElementById("bName").value = "";
+      document.getElementById("bAmount").value = "";
+      saveAndRenderBudget();
+    }
+
+    function deleteExpense(id) {
+      budgetData.items = budgetData.items.filter(x => x.id !== id);
+      saveAndRenderBudget();
+    }
+
+    function renderBudget() {
+      const rate = budgetData.rate || 170;
+      const tbody = document.getElementById("budgetBody");
+      tbody.innerHTML = "";
+      let totalAll = 0, totalShared = 0, f1Share = 0, f2Share = 0, f1Paid = 0, f2Paid = 0;
+
+      budgetData.items.forEach(item => {
+        const vnd = item.cur === "JPY" ? item.amount * rate : item.amount;
+        totalAll += vnd;
+        if (item.payer === "1") f1Paid += vnd;
+        else f2Paid += vnd;
+
+        let splitLabel = "", shareText = "";
+        if (item.split === "shared") {
+          totalShared += vnd;
+          f1Share += vnd / 2;
+          f2Share += vnd / 2;
+          splitLabel = "Chung 2 nhà (50/50)";
+          shareText = fmtVND(vnd / 2) + " / nhà";
+        } else if (item.split === "f1") {
+          f1Share += vnd;
+          splitLabel = "Riêng Nhà 1";
+          shareText = "Nhà 1: " + fmtVND(vnd);
+        } else {
+          f2Share += vnd;
+          splitLabel = "Riêng Nhà 2";
+          shareText = "Nhà 2: " + fmtVND(vnd);
+        }
+
+        const origText = item.cur === "JPY"
+          ? Math.round(item.amount).toLocaleString("vi-VN") + " ¥"
+          : fmtVND(item.amount);
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${item.cat}</td>
+          <td><strong>${item.name}</strong></td>
+          <td>${item.payer === "1" ? "Nhà 1 (Cường)" : "Nhà 2"}</td>
+          <td>${splitLabel}</td>
+          <td>${origText}</td>
+          <td><strong>${fmtVND(vnd)}</strong></td>
+          <td>${shareText}</td>
+          <td><button class="btn-del" onclick="deleteExpense(${item.id})">Xóa</button></td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      document.getElementById("sumTotal").textContent = fmtVND(totalAll);
+      document.getElementById("sumSharedSub").textContent = "Trong đó chi chung: " + fmtVND(totalShared);
+      document.getElementById("sumF1").textContent = fmtVND(f1Share);
+      document.getElementById("paidF1Sub").textContent = "Đã chi trực tiếp: " + fmtVND(f1Paid);
+      document.getElementById("sumF2").textContent = fmtVND(f2Share);
+      document.getElementById("paidF2Sub").textContent = "Đã chi trực tiếp: " + fmtVND(f2Paid);
+
+      const diff = f1Paid - f1Share;
+      const sEl = document.getElementById("settlementText");
+      if (Math.abs(diff) < 1000) {
+        sEl.textContent = "Hai nhà đã cân bằng";
+      } else if (diff > 0) {
+        sEl.textContent = "Nhà 2 chuyển lại Nhà 1: " + fmtVND(diff);
+      } else {
+        sEl.textContent = "Nhà 1 chuyển lại Nhà 2: " + fmtVND(-diff);
+      }
+    }
+
+    function copyBudgetShareLink() {
+      const json = JSON.stringify(budgetData);
+      const b64 = btoa(unescape(encodeURIComponent(json)));
+      const url = window.location.origin + window.location.pathname + "#budget=" + b64;
+      navigator.clipboard.writeText(url).then(() => {
+        alert("Đã copy link kèm bảng chi phí mới nhất! Bạn chỉ cần dán gửi qua Zalo cho Nhà 2.");
+      }).catch(() => {
+        prompt("Copy đường link dưới đây để gửi cho Nhà 2:", url);
+      });
+    }
+
+    function exportBudgetCSV() {
+      const rate = budgetData.rate || 170;
+      const rows = [["Hang muc", "Noi dung", "Nguoi tra", "Phan bo", "So tien goc", "Don vi", "Quy doi VND"]];
+      budgetData.items.forEach(i => {
+        const vnd = Math.round(i.cur === "JPY" ? i.amount * rate : i.amount);
+        rows.push([i.cat, i.name, i.payer === "1" ? "Nha 1" : "Nha 2", i.split, i.amount, i.cur, vnd]);
+      });
+      const csv = "\uFEFF" + rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "Chi_Phi_Japan_2027.csv";
+      a.click();
+    }
+
+    renderBudget();
+    if (window.location.hash.startsWith("#budget=")) {
+      const budgetBtn = document.querySelectorAll(".tab-btn")[4];
+      if (budgetBtn) switchTab("tab-budget", budgetBtn);
     }
   </script>
 </body>
