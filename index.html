@@ -507,12 +507,12 @@
             <div class="stat-sub" id="sumSharedSub">Trong đó chi chung: 0 ₫</div>
           </div>
           <div class="stat-box">
-            <div class="stat-label">Chi phí phần Nhà 1 (Cường)</div>
+            <div class="stat-label">Chi phí phần Nhà Cường</div>
             <div class="stat-val" id="sumF1" style="color:#0284c7;">0 ₫</div>
             <div class="stat-sub" id="paidF1Sub">Đã chi trực tiếp: 0 ₫</div>
           </div>
           <div class="stat-box">
-            <div class="stat-label">Chi phí phần Nhà 2</div>
+            <div class="stat-label">Chi phí phần Nhà Sang</div>
             <div class="stat-val" id="sumF2" style="color:#059669;">0 ₫</div>
             <div class="stat-sub" id="paidF2Sub">Đã chi trực tiếp: 0 ₫</div>
           </div>
@@ -553,16 +553,16 @@
           <div>
             <label>Ai đã trả tiền?</label>
             <select id="bPayer">
-              <option value="1">Nhà 1 (Cường)</option>
-              <option value="2">Nhà 2</option>
+              <option value="1">Nhà Cường</option>
+              <option value="2">Nhà Sang</option>
             </select>
           </div>
           <div>
             <label>Áp dụng cho</label>
             <select id="bSplit">
               <option value="shared">Chung 2 nhà (chia đôi 50/50)</option>
-              <option value="f1">Riêng Nhà 1</option>
-              <option value="f2">Riêng Nhà 2</option>
+              <option value="f1">Riêng Nhà Cường</option>
+              <option value="f2">Riêng Nhà Sang</option>
             </select>
           </div>
           <div style="display:flex; align-items:end;">
@@ -936,12 +936,12 @@
           shareText = fmtVND(vnd / 2) + " / nhà";
         } else if (item.split === "f1") {
           f1Share += vnd;
-          splitLabel = "Riêng Nhà 1";
-          shareText = "Nhà 1: " + fmtVND(vnd);
+          splitLabel = "Riêng Nhà Cường";
+          shareText = "Nhà Cường: " + fmtVND(vnd);
         } else {
           f2Share += vnd;
-          splitLabel = "Riêng Nhà 2";
-          shareText = "Nhà 2: " + fmtVND(vnd);
+          splitLabel = "Riêng Nhà Sang";
+          shareText = "Nhà Sang: " + fmtVND(vnd);
         }
 
         const origText = item.cur === "JPY"
@@ -951,7 +951,7 @@
         tr.innerHTML = `
           <td>${item.cat}</td>
           <td><strong>${item.name}</strong></td>
-          <td>${item.payer === "1" ? "Nhà 1 (Cường)" : "Nhà 2"}</td>
+          <td>${item.payer === "1" ? "Nhà Cường" : "Nhà Sang"}</td>
           <td>${splitLabel}</td>
           <td>${origText}</td>
           <td><strong>${fmtVND(vnd)}</strong></td>
@@ -973,9 +973,9 @@
       if (Math.abs(diff) < 1000) {
         sEl.textContent = "Hai nhà đã cân bằng";
       } else if (diff > 0) {
-        sEl.textContent = "Nhà 2 chuyển lại Nhà 1: " + fmtVND(diff);
+        sEl.textContent = "Nhà Sang chuyển lại Nhà Cường: " + fmtVND(diff);
       } else {
-        sEl.textContent = "Nhà 1 chuyển lại Nhà 2: " + fmtVND(-diff);
+        sEl.textContent = "Nhà Cường chuyển lại Nhà Sang: " + fmtVND(-diff);
       }
     }
 
@@ -984,9 +984,9 @@
       const b64 = btoa(unescape(encodeURIComponent(json)));
       const url = window.location.origin + window.location.pathname + "#budget=" + b64;
       navigator.clipboard.writeText(url).then(() => {
-        alert("Đã copy link kèm bảng chi phí mới nhất! Bạn chỉ cần dán gửi qua Zalo cho Nhà 2.");
+        alert("Đã copy link kèm bảng chi phí mới nhất! Bạn chỉ cần dán gửi qua Zalo cho Nhà Sang.");
       }).catch(() => {
-        prompt("Copy đường link dưới đây để gửi cho Nhà 2:", url);
+        prompt("Copy đường link dưới đây để gửi cho Nhà Sang:", url);
       });
     }
 
@@ -995,7 +995,7 @@
       const rows = [["Hang muc", "Noi dung", "Nguoi tra", "Phan bo", "So tien goc", "Don vi", "Quy doi VND"]];
       budgetData.items.forEach(i => {
         const vnd = Math.round(i.cur === "JPY" ? i.amount * rate : i.amount);
-        rows.push([i.cat, i.name, i.payer === "1" ? "Nha 1" : "Nha 2", i.split, i.amount, i.cur, vnd]);
+        rows.push([i.cat, i.name, i.payer === "1" ? "Nha Cuong" : "Nha Sang", i.split, i.amount, i.cur, vnd]);
       });
       const csv = "\uFEFF" + rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
       const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
