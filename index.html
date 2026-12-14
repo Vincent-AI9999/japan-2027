@@ -305,6 +305,17 @@
       cursor: pointer;
       font-size: 0.85rem;
     }
+    .btn-edit {
+      background: #e0f2fe;
+      color: #0369a1;
+      border: none;
+      padding: 4px 9px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-right: 4px;
+    }
     .btn-del {
       background: #fee2e2;
       color: #b91c1c;
@@ -565,8 +576,9 @@
               <option value="f2">Riêng Nhà Sang</option>
             </select>
           </div>
-          <div style="display:flex; align-items:end;">
-            <button class="btn-primary" style="width:100%;" onclick="addExpense()">+ Thêm khoản chi</button>
+          <div style="display:flex; align-items:end; gap:6px;">
+            <button id="bSubmitBtn" class="btn-primary" style="flex:1;" onclick="submitExpense()">+ Thêm khoản chi</button>
+            <button id="bCancelBtn" class="btn-outline" style="display:none; padding:9px 10px;" onclick="cancelEditExpense()">Hủy</button>
           </div>
         </div>
 
@@ -858,7 +870,7 @@
     const defaultBudget = {
       rate: 170,
       items: [
-        { id: 1, cat: "Khách sạn", name: "Hotel TERRACE 88 (Sapporo 01–04/02)", amount: 29874954, cur: "VND", payer: "1", split: "shared" }
+        { id: 1, cat: "Khách sạn", name: "Hotel TERRACE 88 (Sapporo 01–04/02)", amount: 31489816, cur: "VND", payer: "1", split: "shared" }
       ]
     };
 
@@ -875,12 +887,23 @@
           }
         }
         const saved = localStorage.getItem(BUDGET_KEY);
-        if (saved) return JSON.parse(saved);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed && Array.isArray(parsed.items)) {
+            const t88 = parsed.items.find(x => x.id === 1 && x.amount === 29874954);
+            if (t88) {
+              t88.amount = 31489816;
+              localStorage.setItem(BUDGET_KEY, JSON.stringify(parsed));
+            }
+          }
+          return parsed;
+        }
       } catch (e) {}
       return JSON.parse(JSON.stringify(defaultBudget));
     }
 
     let budgetData = loadBudget();
+    let editingExpenseId = null;
     document.getElementById("jpyRate").value = budgetData.rate || 170;
 
     function fmtVND(n) {
@@ -893,7 +916,7 @@
       renderBudget();
     }
 
-    function addExpense() {
+    function submitExpense() {
       const cat = document.getElementById("bCat").value;
       const name = document.getElementById("bName").value.trim();
       const amount = parseFloat(document.getElementById("bAmount").value);
@@ -904,13 +927,46 @@
         alert("Vui lòng nhập tên khoản chi và số tiền hợp lệ!");
         return;
       }
-      budgetData.items.push({ id: Date.now(), cat, name, amount, cur, payer, split });
-      document.getElementById("bName").value = "";
-      document.getElementById("bAmount").value = "";
+      if (editingExpenseId !== null) {
+        const idx = budgetData.items.findIndex(x => x.id === editingExpenseId);
+        if (idx !== -1) {
+          budgetData.items[idx] = { id: editingExpenseId, cat, name, amount, cur, payer, split };
+        }
+        cancelEditExpense();
+      } else {
+        budgetData.items.push({ id: Date.now(), cat, name, amount, cur, payer, split });
+        document.getElementById("bName").value = "";
+        document.getElementById("bAmount").value = "";
+      }
       saveAndRenderBudget();
     }
 
+    function startEditExpense(id) {
+      const item = budgetData.items.find(x => x.id === id);
+      if (!item) return;
+      editingExpenseId = id;
+      document.getElementById("bCat").value = item.cat;
+      document.getElementById("bName").value = item.name;
+      document.getElementById("bAmount").value = item.amount;
+      document.getElementById("bCurrency").value = item.cur;
+      document.getElementById("bPayer").value = item.payer;
+      document.getElementById("bSplit").value = item.split;
+      document.getElementById("bSubmitBtn").textContent = "💾 Lưu sửa";
+      document.getElementById("bCancelBtn").style.display = "inline-block";
+      document.getElementById("bAmount").focus();
+      document.getElementById("tab-budget").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function cancelEditExpense() {
+      editingExpenseId = null;
+      document.getElementById("bName").value = "";
+      document.getElementById("bAmount").value = "";
+      document.getElementById("bSubmitBtn").textContent = "+ Thêm khoản chi";
+      document.getElementById("bCancelBtn").style.display = "none";
+    }
+
     function deleteExpense(id) {
+      if (editingExpenseId === id) cancelEditExpense();
       budgetData.items = budgetData.items.filter(x => x.id !== id);
       saveAndRenderBudget();
     }
@@ -956,7 +1012,7 @@
           <td>${origText}</td>
           <td><strong>${fmtVND(vnd)}</strong></td>
           <td>${shareText}</td>
-          <td><button class="btn-del" onclick="deleteExpense(${item.id})">Xóa</button></td>
+          <td><button class="btn-edit" onclick="startEditExpense(${item.id})">✏️ Sửa</button><button class="btn-del" onclick="deleteExpense(${item.id})">Xóa</button></td>
         `;
         tbody.appendChild(tr);
       });
