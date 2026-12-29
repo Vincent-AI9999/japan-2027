@@ -358,6 +358,7 @@
     <button class="tab-btn" onclick="switchTab('tab-fuji', this)">🗻 Thời Tiết Phú Sĩ</button>
     <button class="tab-btn" onclick="switchTab('tab-entry', this)">🛂 Thủ Tục Nhập Cảnh</button>
     <button class="tab-btn" onclick="switchTab('tab-budget', this)">💰 Chi Phí 2 Nhà</button>
+    <button class="tab-btn" onclick="switchTab('tab-notes', this)">📝 Ghi Chú &amp; Chuẩn Bị</button>
   </div>
 
   <div class="container">
@@ -602,6 +603,56 @@
             </thead>
             <tbody id="budgetBody"></tbody>
           </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 6: NOTES & PREP (eSIM, SUICA, TAXI, TICKETS) -->
+    <div id="tab-notes" class="tab-panel">
+      <div class="grid-2">
+        <div class="card">
+          <h2>📶 1. Mua &amp; Cài Đặt eSIM Nhật (Gói 10 ngày)</h2>
+          <ul class="clean">
+            <li><strong>Nơi mua rẻ &amp; uy tín:</strong>
+              <ul>
+                <li><strong>Trip.com:</strong> Thường có giá <strong>rẻ nhất</strong>, thanh toán VNĐ, gửi mã QR ngay.</li>
+                <li><strong>Klook:</strong> Giá tốt, dễ gom đơn áp mã giảm giá chung với vé tham quan.</li>
+                <li><strong>Ubigi:</strong> Sóng <strong>NTT Docomo chính chủ</strong>, cực khỏe ở vùng núi Phú Sĩ &amp; Hokkaido.</li>
+                <li><strong>Airalo:</strong> Quen dùng, cài 1 chạm nhưng giá USD thường đắt hơn ~1,5–2 lần.</li>
+              </ul>
+            </li>
+            <li><strong>Chọn gói:</strong> Mua gói <strong>10 ngày</strong>, ưu tiên nhà mạng <strong>NTT Docomo</strong> (hoặc đa mạng Docomo/SoftBank/KDDI). Dung lượng 1–2GB/ngày (hoặc 2–3GB/ngày nếu phát Hotspot cho các bé; nhớ kiểm tra mục <em>hỗ trợ Hotspot</em>). Chỉ cần mua cho <strong>4 người lớn</strong> (hoặc 2–3 máy chính).</li>
+            <li><strong>Kiểm tra máy:</strong> Bấm <code>*#06#</code> thấy dòng <strong>EID</strong> (máy quốc tế) là cài được.</li>
+            <li><strong>Cách bật không mất ngày:</strong> Cài sẵn ở VN trước giờ bay 6–12h (<strong>KHÔNG bật Data Roaming ở VN</strong>). Vừa đáp Narita: bật <strong>Data Roaming cho eSIM Nhật</strong> và <strong>TẮT Data Roaming SIM VN</strong> (vẫn để SIM VN có sóng để nhận SMS OTP ngân hàng miễn phí).</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h2>🎟️ 2. Vé Cần Đặt Trước (Klook / Online)</h2>
+          <ul class="clean">
+            <li><strong>🔥 Shibuya Sky (Tối 06/02 – Mùng 1 Tết):</strong> Canh đặt đúng <strong>22:00 tối 22/01/2027 (giờ VN)</strong> (mở bán trước đúng 14 ngày). Nhập đúng tên hộ chiếu &amp; <strong>bắt buộc mang hộ chiếu gốc</strong> khi vào cửa.</li>
+            <li><strong>Đặt sớm đầu tháng 1/2027:</strong> <strong>teamLab Planets TOKYO</strong> (07/02), <strong>Xe riêng 10 chỗ đi Núi Phú Sĩ</strong> (05/02 – chọn gói đổi/hủy miễn phí trước 24–48h), <strong>Tour/Xe Hokkaido</strong> (03/02).</li>
+            <li><strong>Mua Klook để rẻ hơn tại quầy:</strong> Vé tàu <strong>Keisei Skyliner</strong> (08/02: Nippori/Ueno → Narita T1, nhớ chọn vé trẻ em 50% cho 2 bé 7 &amp; 9 tuổi), <strong>Tokyo Skytree</strong> (nếu lên đài quan sát).</li>
+            <li><strong>KHÔNG cần mua Klook:</strong> <strong>Thủy cung Shinagawa Aquarium</strong> (hỏi mua vé ưu đãi ngay tại lễ tân HOTEL MYSTAYS PREMIER Omori); không cần mua <em>Tokyo Subway Pass</em> vì ở sát Ga JR Otsuka.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h2>💳 3. Thẻ Suica (Dùng chung Tokyo &amp; Hokkaido)</h2>
+          <ul class="clean">
+            <li><strong>4 người lớn + 2 bé 12–13 tuổi:</strong> Tự tạo thẻ Suica trên <strong>Apple Wallet (iPhone)</strong> ngay tại VN, test nạp thử 1.000 Yên bằng Mastercard/JCB/Visa (bật <em>Express Transit</em> để chạm qua cổng không cần mở khóa).</li>
+            <li><strong>2 bé nhỏ (7 &amp; 9 tuổi):</strong> Ghé quầy <strong>JR EAST tại Sân bay Narita</strong> đưa hộ chiếu mua <strong>2 thẻ cứng Welcome Suica trẻ em</strong> để được <strong>giảm 50%</strong> giá vé tàu/buýt.</li>
+            <li><strong>Mẹo tiêu hết tiền ngày về (08/02):</strong> Suica không rút về thẻ ngân hàng được — cứ nạp từng ít 2.000–3.000 Yên/lần; tới sân bay Narita mua bánh kẹo/7-Eleven và nói <em>"Suica + Card/Cash"</em> để trừ sạch tới từng Yên lẻ.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h2>🚕 4. App Gọi Taxi (Không cần SIM Nhật)</h2>
+          <ul class="clean">
+            <li><strong>Cài trước khi bay tại VN:</strong> Tải &amp; đăng ký sẵn <strong>App GO</strong> (phủ mạnh cả Tokyo &amp; Sapporo) và <strong>App Uber</strong> bằng số điện thoại VN (<code>+84</code>) để nhận mã OTP + gắn sẵn thẻ thanh toán.</li>
+            <li><strong>Khi nào đi Taxi (2 xe cho 2 nhà):</strong> Chặng ngắn &lt;3–4 km (Sapporo trời tuyết đi từ Ga Sapporo ↔ Hotel TERRACE 88 ↔ Odori; chiều 01/02 từ HOTEL MYSTAYS PREMIER Omori → Haneda T2 ~15–20p).</li>
+            <li><strong>Khi nào đi Tàu điện:</strong> Chặng &gt;5 km ở Tokyo (tuyến <strong>JR Yamanote</strong> từ Ga Otsuka đi Shinjuku 11p, Harajuku 15p, Shibuya 18p) và các chặng đi sân bay Narita / Otaru / New Chitose.</li>
+          </ul>
         </div>
       </div>
     </div>
