@@ -355,9 +355,8 @@
   <div class="nav-tabs">
     <button class="tab-btn active" onclick="switchTab('tab-itinerary', this)">🗺️ Lịch Trình & Bản Đồ</button>
     <button class="tab-btn" onclick="switchTab('tab-flights', this)">✈️ Lịch Bay & Khách Sạn</button>
-    <button class="tab-btn" onclick="switchTab('tab-fuji', this)">🗻 Thời Tiết Phú Sĩ</button>
     <button class="tab-btn" onclick="switchTab('tab-entry', this)">🛂 Thủ Tục Nhập Cảnh</button>
-    <button class="tab-btn" onclick="switchTab('tab-budget', this)">💰 Chi Phí 2 Nhà</button>
+    <button class="tab-btn" id="btn-tab-budget" onclick="switchTab('tab-budget', this)">💰 Chi Phí 2 Nhà</button>
     <button class="tab-btn" onclick="switchTab('tab-notes', this)">📝 Ghi Chú &amp; Chuẩn Bị</button>
   </div>
 
@@ -446,34 +445,7 @@
       </div>
     </div>
 
-    <!-- TAB 3: MT FUJI WEATHER -->
-    <div id="tab-fuji" class="tab-panel">
-      <div class="grid-2">
-        <div class="card">
-          <h2>Phân tích chọn ngày đi Núi Phú Sĩ</h2>
-          <p style="font-size:0.93rem; margin-bottom:10px;">
-            Trong 3 ngày trọn vẹn ở Tokyo (<strong>05/02, 06/02, 07/02/2027</strong>), ngày tối ưu nhất là <strong>Thứ Sáu 05/02/2027</strong>:
-          </p>
-          <ul class="clean">
-            <li><strong>Tránh kẹt xe & quá tải:</strong> Thứ Bảy 06/02 trùng đúng <strong>Mùng 1 Tết Nguyên Đán</strong> và cuối tuần, cao tốc Chuo và các điểm check-in ở Kawaguchiko sẽ rất đông.</li>
-            <li><strong>Giữ phương án dự phòng:</strong> Nếu sát ngày check thời tiết thấy 05/02 mây dày hoặc tuyết, bạn vẫn còn 06/02 hoặc 07/02 để đổi lịch (nên chọn gói thuê xe 7 chỗ cho phép dời ngày trước 24–48h).</li>
-            <li><strong>Lưu ý dự báo thực tế:</strong> Hiện tại (12/2026) còn gần 2 tháng nên chưa có dự báo mưa từng ngày; dự báo chính xác chỉ có trước 7–10 ngày.</li>
-          </ul>
-        </div>
-        <div class="card">
-          <h2>Khí hậu đầu tháng 2 & Mẹo săn đỉnh Phú Sĩ</h2>
-          <ul class="clean">
-            <li><strong>Lượng mưa thấp nhất năm:</strong> Tháng 2 là mùa khô tại Kawaguchiko (trung bình cả tháng chỉ ~55 mm; nếu có ẩm thường là tuyết nhẹ, ít mưa rào).</li>
-            <li><strong>Tỷ lệ thấy núi cao (~70–80% buổi sáng):</strong> Không khí mùa đông khô giúp tầm nhìn cực rõ, đỉnh núi phủ tuyết trắng xóa.</li>
-            <li><strong>Nhiệt độ rất lạnh:</strong> Sáng sớm <strong>-5°C đến -6°C</strong>, trưa <strong>6°C – 7°C</strong>. Đường lên Trạm 5 thường đóng do tuyết.</li>
-            <li><strong>Quy tắc buổi sáng:</strong> Xuất phát từ Tokyo lúc <strong>07:00 – 07:30</strong> để tới nơi trước 10:00 sáng (trưa chiều mây dễ tụ).</li>
-            <li><strong>Công cụ check trước 3–5 ngày:</strong> App <em>Tenki.jp</em>, <em>Windy</em> (chọn Fujikawaguchiko) và camera trực tiếp <em>Fuji Live Camera / IsFujiVisible</em>.</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-
-    <!-- TAB 4: ENTRY PROCEDURES -->
+    <!-- TAB 3: ENTRY PROCEDURES -->
     <div id="tab-entry" class="tab-panel">
       <div class="grid-2">
         <div class="card">
@@ -1133,7 +1105,7 @@
 
     renderBudget();
     if (window.location.hash.startsWith("#budget=")) {
-      const budgetBtn = document.querySelectorAll(".tab-btn")[4];
+      const budgetBtn = document.getElementById("btn-tab-budget");
       if (budgetBtn) switchTab("tab-budget", budgetBtn);
     }
   </script>
